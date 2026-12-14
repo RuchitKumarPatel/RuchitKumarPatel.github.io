@@ -1,0 +1,36 @@
+---
+/*
+ * The owner's headshot, cropped square at build time and served as AVIF/WebP with a JPEG
+ * fallback (the image service strips metadata). Size it with `class` (set on the <picture>
+ * wrapper; the image fills its width), and give `sizes`
+ * so the browser picks a sensible file.
+ */
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+
+interface Props {
+  class?: string;
+  /** CSS width of the image at each breakpoint, e.g. "(min-width: 40rem) 224px, 144px". */
+  sizes: string;
+  /** Use on the home page, where the portrait is above the fold. */
+  priority?: boolean;
+}
+
+const { class: className = '', sizes, priority = false } = Astro.props;
+---
+
+<Picture
+  src={portrait}
+  alt="Portrait of Ruchit Kumar Patel"
+  width={480}
+  height={480}
+  widths={[144, 224, 288, 448]}
+  sizes={sizes}
+  fit="cover"
+  position="top"
+  formats={['avif', 'webp']}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  class="block aspect-square h-auto w-full bg-rule object-cover"
+  pictureAttributes={{ class: `block ${className}` }}
+/>

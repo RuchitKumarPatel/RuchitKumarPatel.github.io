@@ -9,7 +9,8 @@ Project portfolio served at https://ruchitkumarpatel.github.io.
 - TypeScript
 - Self-hosted fonts from Fontsource: Bricolage Grotesque (headings) and Public Sans (body)
 
-The only client-side JavaScript is the small area filter on the projects page.
+The only client-side JavaScript is the small area filter on the projects page. Images go
+through `astro:assets` (sharp).
 
 ## Run it locally
 
@@ -30,12 +31,19 @@ Create a Markdown file in `src/content/projects/`. The file name becomes the URL
 ```md
 ---
 title: U-Net segmentation of satellite images
-summary: One sentence, up to 160 characters, shown in project lists.
-area: vision          # language | vision | data
-tags: [PyTorch, U-Net, Sentinel-2]
-repo: https://github.com/RuchitKumarPatel/your-repo   # optional
-demo: https://example.com                              # optional
-year: 2025            # optional, used for sorting (newest first)
+summary: One or two sentences, up to 200 characters, shown in project lists.
+area: vision          # language | vision | efficient | robotics (see src/data/site.ts)
+tags: [PyTorch, U-Net, Sentinel-2]   # shown as "Stack"
+org: TUM AMI Lab      # optional, where it was done
+start: "2025-04"      # "YYYY-MM", or "YYYY" if the month is unknown; used for sorting (newest first)
+end: "2025-07"        # optional; leave out for a single month or a project that is still running
+ongoing: false        # optional, true shows "Apr 2025 – present"
+award: 3rd place      # optional, shown as plain text
+repo: https://github.com/RuchitKumarPatel/your-repo   # optional, "View code on GitHub"
+demo: https://example.com                              # optional, "Open demo"
+links:                # optional extra buttons, shown by their label
+  - label: Preprint
+    href: https://example.com/paper
 featured: true        # optional, shows the project on the home page
 draft: false          # optional, set to true to hide it from the site
 ---
@@ -43,20 +51,62 @@ draft: false          # optional, set to true to hide it from the site
 Write the project description here in Markdown.
 ```
 
-The fields are checked at build time by the schema in `src/content.config.ts`, so a typo in
-`area` or a summary that is too long stops the build with a clear error.
+Quote dates (`"2025-04"`) so YAML keeps them as text. The fields are checked at build time by
+the schema in `src/content.config.ts`, so a typo in `area`, a badly formatted date or a summary
+that is too long stops the build with a clear error.
 
 If no project is marked `featured`, the home page shows the newest four instead.
 
+## Add experience
+
+Create a Markdown file in `src/content/experience/`. Entries are listed newest first on
+`/experience/`; the newest three that are not volunteering also appear on the home page.
+Each entry gets an anchor from its file name, e.g. `/experience/#man-masters-thesis`.
+
+```md
+---
+role: Master's thesis
+org: MAN Truck & Bus SE
+location: Munich      # optional
+kind: thesis          # work | research | thesis | volunteering (volunteering gets its own section)
+start: "2026-04"
+end: "2026-09"        # leave out while it is still running ("– present")
+upcoming: false       # true for a role that has not started yet: shown as "From Feb 2027" and "Upcoming"
+grade: "1.0"          # optional, shown as "Grade 1.0"
+summary: Up to 400 characters.
+stack: [LangGraph, AWS Bedrock]
+projects: [maintenance-chatbot]   # optional, file names of related project entries
+draft: false
+---
+```
+
+A project page links back to every experience entry that lists it under `projects`. The body of
+an experience file is not shown on the site; put everything in `summary`.
+
+## Publications
+
+Edit `src/data/publications.ts`. Each entry has a title, authors as printed, venue, kind
+(`journal`, `review` or `preprint`), a display date, the DOI and a URL. They are listed on the
+About page in the order of the file; "R. Patel" and "R. K. Patel" are set in bold in author lists.
+
+## Portrait
+
+The headshot is `src/assets/portrait.jpg`. Replace the file (keep the name) to change it. At build
+time Astro crops it square from the top and writes small AVIF, WebP and JPEG versions without
+metadata; it is used on the home and About pages and, as a 600px JPEG, as the link-preview image
+(`og:image`) on every page.
+
 ## Change your name, intro, or links
 
-Edit `src/data/site.ts`. It holds the name, the intro line, the meta description, the links shown
-in the footer and on the About page, and the list of project areas with their labels.
-The area colours are set in `src/styles/global.css` as `--color-language`, `--color-vision`
-and `--color-data`.
+Edit `src/data/site.ts`. It holds the name, role and location, the intro, an optional status line
+under the intro (set it to `''` to hide it), the meta description, the links shown in the footer
+and on the About page, and the list of project areas with their labels. The home page also
+publishes the name, role and links as schema.org `Person` data.
 
-The About page has a placeholder paragraph marked `<!-- TODO: write your bio -->` in
-`src/pages/about.astro`.
+Each area colour is set in `src/styles/global.css` as `--color-<id>`, with a light and a dark
+value, plus an `.area-<id>` class. The colours read as land-cover classes on the home page map:
+`language` water blue, `vision` vegetation green, `efficient` built-up plum, `robotics` bare-soil
+ochre. If you add an area, add its colour and class there too.
 
 ## Deploy
 

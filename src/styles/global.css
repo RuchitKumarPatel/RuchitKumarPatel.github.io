@@ -16,10 +16,13 @@
   --color-muted: #566273;
   --color-rule: #c9d1d8;
 
-  /* Area colours, read like land-cover classes: water, vegetation, bare soil. */
+  /* Area colours, read like land-cover classes: water, vegetation, built-up, bare soil.
+     Checked against simulated protan/deutan/tritan vision: every pair stays apart
+     in hue or lightness, and the built-up plum is kept well away from terracotta. */
   --color-language: #2e5aa8;
   --color-vision: #5e9e5a;
-  --color-data: #d9a93a;
+  --color-efficient: #9b3f6b;
+  --color-robotics: #d9a93a;
 
   --font-sans: "Public Sans Variable", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Public Sans Variable", system-ui, sans-serif;
@@ -56,7 +59,8 @@
       --color-rule: #2a3542;
       --color-language: #6f93d8;
       --color-vision: #7dba78;
-      --color-data: #e2bc5c;
+      --color-efficient: #c46a94;
+      --color-robotics: #e2bc5c;
     }
   }
 
@@ -131,8 +135,11 @@
   .area-vision {
     --swatch: var(--color-vision);
   }
-  .area-data {
-    --swatch: var(--color-data);
+  .area-efficient {
+    --swatch: var(--color-efficient);
+  }
+  .area-robotics {
+    --swatch: var(--color-robotics);
   }
 
   /* Plain links used for navigation; underline appears on hover and for the current page. */
@@ -186,6 +193,115 @@
     border-color: var(--color-ink);
     background-color: var(--color-ink);
     color: var(--color-paper);
+  }
+
+  /* ---- home page intro ----
+     Narrow screens: a small portrait with the role line beside it, the intro below.
+     From 40rem: the portrait takes its own column and the text stacks next to it. */
+
+  .hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "photo role"
+      "intro intro"
+      "status status";
+    column-gap: 1.25rem;
+    row-gap: 1rem;
+  }
+  .hero-photo {
+    grid-area: photo;
+  }
+  .hero-role {
+    grid-area: role;
+    align-self: end;
+  }
+  .hero-intro {
+    grid-area: intro;
+  }
+  .hero-status {
+    grid-area: status;
+  }
+
+  @media (min-width: 40rem) {
+    .hero {
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-areas:
+        "photo role"
+        "photo intro"
+        "photo status"
+        "photo .";
+      column-gap: 2.5rem;
+    }
+    .hero-photo {
+      grid-row: 1 / -1;
+    }
+    .hero-role {
+      align-self: start;
+    }
+  }
+
+  /* ---- experience timeline ----
+     One hairline runs down the list with a small square node per entry. Below 40rem the period
+     sits above each entry and the line runs along the left edge; from 40rem the period gets its
+     own column and the line sits in the gap between the columns. */
+
+  .tl-item {
+    --tl-x: 4px;
+    --tl-node-top: 0.42rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+    padding-left: 1.75rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--tl-x);
+    width: 1px;
+    background-color: var(--color-rule);
+  }
+  .tl-item:first-child::before {
+    top: var(--tl-node-top);
+  }
+  .tl-item:last-child {
+    padding-bottom: 0;
+  }
+  .tl-item:last-child::before {
+    bottom: auto;
+    height: var(--tl-node-top);
+  }
+  .tl-item:only-child::before {
+    display: none;
+  }
+
+  .tl-node {
+    position: absolute;
+    top: var(--tl-node-top);
+    left: calc(var(--tl-x) - 4px);
+    width: 9px;
+    height: 9px;
+    background-color: var(--color-ink);
+  }
+  /* Upcoming entries get a hollow node; the word "Upcoming" says the same in text. */
+  .tl-node-open {
+    background-color: var(--color-paper);
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+
+  @media (min-width: 40rem) {
+    .tl-item {
+      --tl-x: calc(10rem + 1.5rem);
+      --tl-node-top: 0.62rem;
+      grid-template-columns: 10rem minmax(0, 1fr);
+      column-gap: 3rem;
+      padding-left: 0;
+    }
   }
 
   /* ---- class map (home page hero) ---- */

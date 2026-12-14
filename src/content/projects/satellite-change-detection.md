@@ -4,8 +4,10 @@ summary: "A MATLAB app that aligns satellite images of one location taken at dif
 area: vision
 tags: ["MATLAB", "Computer Vision Toolbox", "Image Processing Toolbox", "Statistics and Machine Learning Toolbox"]
 repo: "https://github.com/RuchitKumarPatel/Satellite_image_change_detection"
-year: 2025
-featured: true
+org: "TUM Computer Vision Challenge"
+start: "2025-06"
+end: "2025-09"
+featured: false
 draft: false
 ---
 

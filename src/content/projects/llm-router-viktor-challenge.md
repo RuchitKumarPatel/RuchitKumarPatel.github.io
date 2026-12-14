@@ -4,8 +4,9 @@ summary: "A router that picks which language model should handle each agent requ
 area: language
 tags: ["Python", "NumPy", "Matplotlib", "pytest"]
 repo: "https://github.com/RuchitKumarPatel/EHL_munich_challenge2_pilotly"
-year: 2026
-featured: true
+org: "TUM.ai hackathon, Viktor Challenge"
+start: "2026-08"
+featured: false
 draft: false
 ---
 

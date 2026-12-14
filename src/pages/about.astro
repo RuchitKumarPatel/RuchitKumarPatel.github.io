@@ -1,30 +1,86 @@
 ---
 import Base from '../layouts/Base.astro';
-import { areas, site } from '../data/site';
+import Portrait from '../components/Portrait.astro';
+import { site } from '../data/site';
+import { publications, type Publication } from '../data/publications';
 
-const labels = areas.map((a) => a.label.toLowerCase());
-const areaList = `${labels.slice(0, -1).join(', ')}, and ${labels.at(-1)}`;
+// The owner's name as it appears in author lists; shown in bold.
+const isOwner = (author: string) => /^R\.\s*(K\.\s*)?Patel$/.test(author.trim());
+const authorList = (authors: string) => authors.split(',').map((name) => name.trim());
+
+const kindLabel: Record<Publication['kind'], string> = {
+  journal: 'Journal article',
+  review: 'Review article',
+  preprint: 'Preprint',
+};
 ---
 
-<Base title="About" description={`About ${site.name}. ${site.intro}`}>
+<Base
+  title="About"
+  description={`About ${site.name}, ${site.role} in ${site.location}: background, research and publications.`}
+>
   <h1 class="text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%]">About</h1>
 
-  <div class="mt-8 max-w-[68ch] space-y-5">
-    <p class="text-lg">{site.intro}</p>
+  <div class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-[minmax(0,62ch)_12rem]">
+    <Portrait class="w-[8.5rem] md:order-2 md:w-full" sizes="(min-width: 48rem) 192px, 136px" />
 
-    <!-- TODO: write your bio -->
-    <p>
-      My projects fall into {areas.length} areas: {areaList}. Each one has its own page with a short write-up and a
-      link to the code.
-    </p>
-
-    <p>
-      <a href="/projects/">Browse all projects</a>
-    </p>
+    <div class="max-w-[62ch] space-y-5 md:order-1">
+      <p class="text-lg">
+        I'm an AI engineer based in Munich. My work spans LLM multi-agent systems, computer vision for
+        manufacturing, and making AI cheaper to run, on GPUs and in custom hardware.
+      </p>
+      <p>
+        For my master's thesis at MAN Truck &amp; Bus I built a multi-agent maintenance chatbot that works from
+        ticket data and technical documents. Before that, as a computer vision intern there, I built a toolkit for
+        inspecting e-truck battery packs that was shown live on a robot arm. I have also worked on battery-material
+        microscopy at TUM, drone-based person detection, building-damage mapping from satellite data, and robot
+        manipulation with vision-language-action models.
+      </p>
+      <p>
+        I started in research during my B.Tech at IITRAM in Ahmedabad, with deep learning on EEG signals and
+        multi-agent control, which led to the publications below. In February 2027 I join TRUSTEQ in Munich as an
+        AI Engineer.
+      </p>
+      <p>
+        <a href="/projects/">Projects</a> and <a href="/experience/">experience</a> have the details.
+      </p>
+    </div>
   </div>
 
+  {
+    publications.length > 0 && (
+      <section aria-labelledby="publications-heading" class="mt-20 max-w-[68ch]">
+        <h2 id="publications-heading" class="text-2xl font-[700] tracking-[-0.02em]">
+          Publications
+        </h2>
+        <ol class="mt-6 border-b border-rule">
+          {publications.map((pub) => (
+            <li class="border-t border-rule py-5">
+              <h3 class="text-lg font-[620] leading-snug tracking-[-0.005em]">
+                <a href={pub.url}>{pub.title}</a>
+              </h3>
+              <p class="mt-2 text-sm">
+                {authorList(pub.authors).map((author, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    {isOwner(author) ? <strong class="font-semibold">{author}</strong> : author}
+                  </>
+                ))}
+              </p>
+              <p class="mt-1 text-sm">
+                <em>{pub.venue}</em>{' '}
+                <span class="text-muted">({kindLabel[pub.kind]}, {pub.date})</span>
+              </p>
+              <p class="mt-1 text-sm break-words text-muted">DOI {pub.doi}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
   <section aria-labelledby="links-heading" class="mt-16 max-w-[68ch]">
-    <h2 id="links-heading" class="text-xl font-[680] tracking-[-0.01em]">Elsewhere</h2>
+    <h2 id="links-heading" class="text-2xl font-[700] tracking-[-0.02em]">Elsewhere</h2>
     <ul class="mt-4 border-b border-rule">
       {
         site.links.map((link) => (

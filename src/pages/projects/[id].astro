@@ -3,7 +3,8 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { areaLabel } from '../../data/site';
-import { getProjects, type Project } from '../../lib/projects';
+import { getProjects, projectPeriod, type Project } from '../../lib/projects';
+import { experienceForProject, experienceUrl, getExperience } from '../../lib/experience';
 
 export const getStaticPaths = (async () => {
   const projects = await getProjects();
@@ -15,8 +16,9 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, area, tags, year, repo, demo } = project.data;
+const { title, summary, area, tags, org, award, repo, demo, links } = project.data;
 const { Content } = await render(project);
+const partOf = experienceForProject(await getExperience(), project.id);
 
 const isGitHub = (url: string) => {
   try {
@@ -26,6 +28,7 @@ const isGitHub = (url: string) => {
   }
 };
 const repoLabel = repo && isGitHub(repo) ? 'View code on GitHub' : 'View code';
+const hasLinks = Boolean(repo || demo || links.length > 0);
 ---
 
 <Base title={title} description={summary}>
@@ -39,32 +42,59 @@ const repoLabel = repo && isGitHub(repo) ? 'View code on GitHub' : 'View code';
     </h1>
     <p class="mt-5 max-w-[60ch] text-lg text-muted">{summary}</p>
 
-    <dl class="mt-8 grid max-w-[68ch] grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-rule pt-5 text-sm">
+    <dl class="mt-8 grid max-w-[68ch] grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-rule pt-5 text-sm sm:grid-cols-[5.5rem_minmax(0,1fr)]">
       <dt class="text-muted">Area</dt>
       <dd class="flex items-center gap-2">
         <span class={`swatch area-${area}`} aria-hidden="true"></span>
         <a href={`/projects/?area=${area}`}>{areaLabel(area)}</a>
       </dd>
       {
-        year && (
+        org && (
           <>
-            <dt class="text-muted">Year</dt>
-            <dd class="tabular-nums">{year}</dd>
+            <dt class="text-muted">Where</dt>
+            <dd>{org}</dd>
+          </>
+        )
+      }
+      <dt class="text-muted">When</dt>
+      <dd class="tabular-nums">{projectPeriod(project)}</dd>
+      {
+        award && (
+          <>
+            <dt class="text-muted">Award</dt>
+            <dd class="font-semibold">{award}</dd>
           </>
         )
       }
       {
         tags.length > 0 && (
           <>
-            <dt class="text-muted">Tags</dt>
+            <dt class="text-muted">Stack</dt>
             <dd>{tags.join(', ')}</dd>
+          </>
+        )
+      }
+      {
+        partOf.length > 0 && (
+          <>
+            <dt class="text-muted">Part of</dt>
+            <dd>
+              {partOf.map((entry, i) => (
+                <>
+                  {i > 0 && '; '}
+                  <a href={experienceUrl(entry)}>
+                    {entry.data.role}, {entry.data.org}
+                  </a>
+                </>
+              ))}
+            </dd>
           </>
         )
       }
     </dl>
 
     {
-      (repo || demo) && (
+      hasLinks && (
         <ul class="mt-8 flex flex-wrap gap-3">
           {repo && (
             <li>
@@ -80,6 +110,13 @@ const repoLabel = repo && isGitHub(repo) ? 'View code on GitHub' : 'View code';
               </a>
             </li>
           )}
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="action">
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       )
     }

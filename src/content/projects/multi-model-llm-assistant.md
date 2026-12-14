@@ -4,7 +4,7 @@ summary: "A Flask web app that sends a customer inquiry to Llama, Granite or Mis
 area: language
 tags: ["Python", "Flask", "LangChain", "IBM watsonx.ai", "Pydantic"]
 repo: "https://github.com/RuchitKumarPatel/Agentic_AI_Flask_Web_implementation"
-year: 2025
+start: "2025-08"
 featured: false
 draft: false
 ---

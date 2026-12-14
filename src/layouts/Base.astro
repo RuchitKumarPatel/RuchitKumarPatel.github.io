@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 import { site } from '../data/site';
 
 interface Props {
@@ -14,8 +16,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const isNotFound = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 const year = new Date().getFullYear();
 
+// Share image for link previews: the portrait as a 600px JPEG (the source is 900px wide), absolute URL.
+const ogImage = await getImage({ src: portrait, width: 600, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+
 const nav = [
   { href: '/projects/', label: 'Projects' },
+  { href: '/experience/', label: 'Experience' },
   { href: '/about/', label: 'About' },
 ];
 const path = Astro.url.pathname.replace(/\/?$/, '/');
@@ -39,8 +46,14 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={description} />
     {!isNotFound && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(ogImage.attributes.width)} />
+    <meta property="og:image:height" content={String(ogImage.attributes.height)} />
+    <meta property="og:image:alt" content="Portrait of Ruchit Kumar Patel" />
     <meta name="twitter:card" content="summary" />
     <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
   </head>
   <body>
     <a

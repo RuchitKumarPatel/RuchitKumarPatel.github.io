@@ -1,10 +1,10 @@
 ---
 title: "Climate prisoner's dilemma: Munich edition"
 summary: "A multiplayer browser game in which 2 to 7 players take on Munich residents' roles and face climate decisions that shape a shared city state."
-area: data
+area: language
 tags: ["JavaScript", "React", "Firebase", "Vite", "Tailwind CSS", "Vitest"]
 repo: "https://github.com/RuchitKumarPatel/ClimateSense/tree/dev1"
-year: 2026
+start: "2026-05"
 featured: false
 draft: true
 ---

@@ -1,6 +1,6 @@
 ---
 import { areaLabel } from '../data/site';
-import { projectUrl, type Project } from '../lib/projects';
+import { projectPeriod, projectUrl, type Project } from '../lib/projects';
 
 interface Props {
   project: Project;
@@ -9,7 +9,8 @@ interface Props {
 }
 
 const { project, level = 3 } = Astro.props;
-const { title, summary, area, tags, year } = project.data;
+const { title, summary, area, tags, org, award } = project.data;
+const period = projectPeriod(project);
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
 
@@ -23,15 +24,19 @@ const Heading = `h${level}` as 'h2' | 'h3';
       <a href={projectUrl(project)}>{title}</a>
     </Heading>
     <p class="sr-only">Area: {areaLabel(area)}.</p>
-    <p class="mt-1">{summary}</p>
     {
-      (tags.length > 0 || year) && (
-        <p class="mt-2 flex flex-wrap gap-x-4 text-sm text-muted">
-          {year && <span class="tabular-nums sm:hidden">{year}</span>}
-          {tags.length > 0 && <span>{tags.join(', ')}</span>}
+      (org || award) && (
+        <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
+          {org && <span>{org}</span>}
+          {award && <span class="font-semibold">{award}</span>}
         </p>
       )
     }
+    <p class="mt-1">{summary}</p>
+    <p class="mt-2 text-sm text-muted">
+      <span class="block tabular-nums sm:hidden">{period}</span>
+      {tags.length > 0 && <span class="block">{tags.join(', ')}</span>}
+    </p>
   </div>
-  {year && <p class="hidden pt-[0.3rem] text-sm text-muted tabular-nums sm:block">{year}</p>}
+  <p class="hidden pt-[0.3rem] text-sm whitespace-nowrap text-muted tabular-nums sm:block">{period}</p>
 </li>
