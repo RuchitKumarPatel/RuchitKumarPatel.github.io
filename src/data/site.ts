@@ -10,9 +10,13 @@ export const site = {
   status: 'Joining TRUSTEQ GmbH in Munich as an AI Engineer in February 2027.',
   description:
     'Ruchit Kumar Patel, AI engineer in Munich: LLM agents, computer vision for industry, and efficient AI. Projects, experience and publications.',
+  email: 'patelruchit426@gmail.com',
   github: 'https://github.com/RuchitKumarPatel',
-  // Add more links here, e.g. { label: 'LinkedIn', href: 'https://www.linkedin.com/in/...' }
-  links: [{ label: 'GitHub', href: 'https://github.com/RuchitKumarPatel' }],
+  // Profile links, in display order. Email is added separately by <ContactLinks>.
+  links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ruchit-kumar-patel-257784227/' },
+    { label: 'GitHub', href: 'https://github.com/RuchitKumarPatel' },
+  ],
 };
 
 // Project areas double as the "classes" of the map on the home page.

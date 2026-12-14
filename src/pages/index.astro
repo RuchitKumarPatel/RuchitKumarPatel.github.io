@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import ContactLinks from '../components/ContactLinks.astro';
 import ClassMap from '../components/ClassMap.astro';
 import Portrait from '../components/Portrait.astro';
 import ProjectRow from '../components/ProjectRow.astro';
@@ -26,6 +27,7 @@ const person = {
   jobTitle: site.role,
   url: new URL('/', Astro.site).href,
   image: new URL(personImage.src, Astro.site).href,
+  email: `mailto:${site.email}`,
   sameAs: site.links.map((link) => link.href),
 };
 ---
@@ -34,22 +36,26 @@ const person = {
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 
   <section aria-labelledby="intro-name">
-    <h1
-      id="intro-name"
-      class="text-display font-[780] tracking-[-0.035em] [font-stretch:78%]"
-    >
-      {site.name}
-    </h1>
-
-    <div class="hero mt-8 sm:mt-10">
+    <div class="hero">
+      <div>
+        <p class="font-mono text-sm text-muted">{site.role} · {site.location}</p>
+        <h1 id="intro-name" class="mt-4 text-display font-semibold tracking-[-0.03em]">{site.name}</h1>
+        <p class="mt-6 max-w-[46ch] text-lg">{site.intro}</p>
+        {
+          site.status && (
+            <p class="mt-5 flex max-w-[56ch] gap-3 text-muted">
+              <span class="status-dot" aria-hidden="true" />
+              <span>{site.status}</span>
+            </p>
+          )
+        }
+        <ContactLinks variant="buttons" class="mt-8" />
+      </div>
       <Portrait
         class="hero-photo w-[7rem] sm:w-[11rem] md:w-[14rem]"
         sizes="(min-width: 48rem) 224px, (min-width: 40rem) 176px, 112px"
         priority
       />
-      <p class="hero-role text-lg font-[600]">{site.role} in {site.location}</p>
-      <p class="hero-intro max-w-[46ch] text-lg">{site.intro}</p>
-      {site.status && <p class="hero-status max-w-[56ch] text-muted">{site.status}</p>}
     </div>
 
     <div class="mt-14 sm:mt-20">

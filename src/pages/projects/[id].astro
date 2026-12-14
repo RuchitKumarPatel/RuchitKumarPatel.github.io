@@ -98,21 +98,21 @@ const hasLinks = Boolean(repo || demo || links.length > 0);
         <ul class="mt-8 flex flex-wrap gap-3">
           {repo && (
             <li>
-              <a href={repo} class="action action-primary">
+              <a href={repo} class="btn btn-primary">
                 {repoLabel}
               </a>
             </li>
           )}
           {demo && (
             <li>
-              <a href={demo} class="action">
+              <a href={demo} class="btn btn-outline">
                 Open demo
               </a>
             </li>
           )}
           {links.map((link) => (
             <li>
-              <a href={link.href} class="action">
+              <a href={link.href} class="btn btn-outline">
                 {link.label}
               </a>
             </li>

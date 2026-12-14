@@ -45,8 +45,8 @@
   --text-2xl--line-height: 1.1;
   --text-3xl: 2.594rem;
   --text-3xl--line-height: 1.02;
-  --text-display: clamp(3rem, 1.5rem + 6.4vw, 6.5rem);
-  --text-display--line-height: 0.9;
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-display--line-height: 1.04;
 }
 
 /* -------------------------------------------------------------------- base */
@@ -54,6 +54,9 @@
 @layer base {
   :root {
     color-scheme: light dark;
+    /* Height of the sticky header. Anchored targets (e.g. timeline entries) must use
+       a scroll-margin-top of at least this value plus a little air. */
+    --header-h: 4rem;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -75,6 +78,7 @@
   html {
     background-color: var(--color-paper);
     color: var(--color-ink);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
     font-family: var(--font-sans);
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
@@ -160,25 +164,90 @@
     text-decoration-color: currentColor;
   }
   .nav-link[aria-current="page"] {
+    color: var(--color-accent);
     text-decoration-thickness: 2px;
   }
 
-  /* Action links on a project page. */
-  .action {
+  /* Buttons: one filled accent button, the rest outlined. */
+  .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 2.75rem;
-    padding-inline: 1rem;
-    border: 1px solid var(--color-ink);
+    padding-inline: 1.125rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 0.375rem;
     font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration-line: none;
+    overflow-wrap: anywhere;
+  }
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-primary:hover {
+    background-color: color-mix(in oklab, var(--color-accent) 85%, var(--color-ink));
+    border-color: color-mix(in oklab, var(--color-accent) 85%, var(--color-ink));
+    color: var(--color-accent-ink);
     text-decoration-line: none;
   }
-  .action:hover {
-    text-decoration-line: underline;
+  .btn-outline {
+    border-color: var(--color-rule);
+    background-color: transparent;
+    color: var(--color-ink);
   }
-  .action-primary {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+  .btn-outline:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+    text-decoration-line: none;
+  }
+
+  /* Mobile menu: a <details> disclosure under the sticky header; no JavaScript. */
+  .nav-menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.375rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .nav-menu-button::-webkit-details-marker {
+    display: none;
+  }
+  .nav-menu-button:hover,
+  .nav-menu[open] > .nav-menu-button {
+    border-color: var(--color-accent);
+  }
+  .nav-menu-chevron {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+  }
+  .nav-menu[open] .nav-menu-chevron {
+    transform: translateY(0.1rem) rotate(-135deg);
+  }
+  .nav-menu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid var(--color-rule);
+    background-color: var(--color-paper);
+  }
+  .nav-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   /* Area filter toggles on the projects page. */
@@ -205,48 +274,36 @@
   }
 
   /* ---- home page intro ----
-     Narrow screens: a small portrait with the role line beside it, the intro below.
-     From 40rem: the portrait takes its own column and the text stacks next to it. */
+     Narrow screens: portrait above, then the text. From 40rem: text left, portrait right. */
 
   .hero {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "photo role"
-      "intro intro"
-      "status status";
-    column-gap: 1.25rem;
-    row-gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
   }
   .hero-photo {
-    grid-area: photo;
+    order: -1;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--color-rule);
   }
-  .hero-role {
-    grid-area: role;
-    align-self: end;
-  }
-  .hero-intro {
-    grid-area: intro;
-  }
-  .hero-status {
-    grid-area: status;
+  .status-dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.6em;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
   }
 
   @media (min-width: 40rem) {
     .hero {
-      grid-template-rows: auto auto auto 1fr;
-      grid-template-areas:
-        "photo role"
-        "photo intro"
-        "photo status"
-        "photo .";
-      column-gap: 2.5rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 3rem;
     }
     .hero-photo {
-      grid-row: 1 / -1;
-    }
-    .hero-role {
-      align-self: start;
+      order: 0;
     }
   }
 
