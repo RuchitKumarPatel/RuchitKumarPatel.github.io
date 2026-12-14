@@ -18,15 +18,15 @@ const kindLabel: Record<Publication['kind'], string> = {
   title="Publications"
   description={`Publications of ${site.name}, ${site.role} in ${site.location}: journal articles, reviews and preprints, newest first.`}
 >
-  <h1 class="text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%]">Publications</h1>
+  <h1 class="text-3xl font-semibold tracking-[-0.02em]">Publications</h1>
   <p class="mt-4 max-w-[60ch] text-muted">Journal articles, reviews and preprints, newest first.</p>
 
   {
     publications.length > 0 ? (
       <ol class="mt-12 max-w-[68ch] border-b border-rule">
         {publications.map((pub) => (
-          <li class="border-t border-rule py-5">
-            <h2 class="text-lg font-[620] leading-snug tracking-[-0.005em]">
+          <li class="row py-5">
+            <h2 class="row-title text-lg font-semibold leading-snug tracking-[-0.005em]">
               <a href={pub.url}>{pub.title}</a>
             </h2>
             <p class="mt-2 text-sm">
@@ -39,9 +39,9 @@ const kindLabel: Record<Publication['kind'], string> = {
             </p>
             <p class="mt-1 text-sm">
               <em>{pub.venue}</em>{' '}
-              <span class="text-muted">({kindLabel[pub.kind]}, {pub.date})</span>
+              <span class="text-muted">({kindLabel[pub.kind]}, <span class="font-mono text-[0.8125rem]">{pub.date}</span>)</span>
             </p>
-            <p class="mt-1 text-sm break-words text-muted">DOI {pub.doi}</p>
+            <p class="mt-1 font-mono text-[0.8125rem] break-words text-muted">DOI {pub.doi}</p>
           </li>
         ))}
       </ol>

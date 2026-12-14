@@ -18,15 +18,19 @@
   --color-ink: #0f172a;
   --color-muted: #475569;
   --color-rule: #e2e8f0;
+  /* Border of interactive controls (buttons, filter pills): at least 3:1 on paper and surface. */
+  --color-edge: #7c8aa0;
   --color-accent: #0b5cad;
   --color-accent-ink: #ffffff;
 
   /* Area colours: muted, harmonised with the accent. They only tag projects and
-     fill the class map; the area name is always given in text as well. */
-  --color-language: #4a6fa5;
-  --color-vision: #5f8f75;
-  --color-efficient: #8d5b7c;
-  --color-robotics: #a68535;
+     fill the class map; the area name is always given in text as well. Lightness is
+     deliberately spread (dark language and efficient, lighter vision and robotics) so the
+     four stay apart under colour-vision deficiency, not just by hue. */
+  --color-language: #41609b;
+  --color-vision: #71947f;
+  --color-efficient: #7a4c67;
+  --color-robotics: #ae8748;
 
   --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
   --font-display: var(--font-sans);
@@ -54,8 +58,8 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    /* Height of the sticky header. Anchored targets (e.g. timeline entries) must use
-       a scroll-margin-top of at least this value plus a little air. */
+    /* Height of the sticky header. In-page anchors are offset by `html { scroll-padding-top }`
+       below, so anchored targets (e.g. timeline entries) need no scroll-margin of their own. */
     --header-h: 4rem;
   }
 
@@ -66,12 +70,13 @@
       --color-ink: #e2e8f0;
       --color-muted: #94a3b8;
       --color-rule: #1e293b;
+      --color-edge: #64748b;
       --color-accent: #7cb4f5;
       --color-accent-ink: #0b1120;
-      --color-language: #7f9fd0;
-      --color-vision: #78b394;
-      --color-efficient: #bf8aae;
-      --color-robotics: #d4b068;
+      --color-language: #98a3db;
+      --color-vision: #72c29e;
+      --color-efficient: #a96f96;
+      --color-robotics: #e0b774;
     }
   }
 
@@ -135,8 +140,9 @@
   .swatch {
     display: inline-block;
     flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 2px;
     background-color: var(--swatch, var(--color-muted));
     /* A faint edge keeps the ochre swatch visible on the light paper. */
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 22%, transparent);
@@ -153,6 +159,18 @@
   }
   .area-robotics {
     --swatch: var(--color-robotics);
+  }
+
+  /* Site name in the header: plain ink, never link-coloured (also when it carries aria-current). */
+  .site-logo {
+    color: var(--color-ink);
+    text-decoration-line: none;
+  }
+  .site-logo:hover {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-muted);
+    text-decoration-thickness: 1px;
   }
 
   /* Plain links used for navigation; underline appears on hover and for the current page. */
@@ -194,7 +212,7 @@
     text-decoration-line: none;
   }
   .btn-outline {
-    border-color: var(--color-rule);
+    border-color: var(--color-edge);
     background-color: transparent;
     color: var(--color-ink);
   }
@@ -212,7 +230,7 @@
     gap: 0.5rem;
     min-height: 2.75rem;
     padding-inline: 0.875rem;
-    border: 1px solid var(--color-rule);
+    border: 1px solid var(--color-edge);
     border-radius: 0.375rem;
     font-size: var(--text-sm);
     font-weight: 600;
@@ -241,6 +259,10 @@
     top: 100%;
     left: 0;
     right: 0;
+    /* A long menu on a short screen scrolls inside the panel instead of running off it. */
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
     border-bottom: 1px solid var(--color-rule);
     background-color: var(--color-paper);
   }
@@ -256,8 +278,9 @@
     align-items: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding-inline: 0.875rem;
-    border: 1px solid var(--color-rule);
+    padding-inline: 1rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 9999px;
     background-color: transparent;
     color: var(--color-ink);
     font-size: var(--text-sm);
@@ -265,12 +288,67 @@
     cursor: pointer;
   }
   .filter-button:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
   }
   .filter-button[aria-pressed="true"] {
-    border-color: var(--color-ink);
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  /* The area swatch needs its own edge on the accent fill. */
+  .filter-button[aria-pressed="true"] .swatch {
+    box-shadow: 0 0 0 1.5px var(--color-accent-ink);
+  }
+
+  /* Technology chips (<Tags>). */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+  .tags > li {
+    max-width: 100%;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* List rows (projects, recent experience, publications): a hairline above each row that
+     stays on the text column, and a soft rounded highlight that reaches just past it. */
+  .row {
+    position: relative;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.5rem;
+  }
+  .row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 1px;
+    background-color: var(--color-rule);
+  }
+  @media (hover: hover) {
+    .row:hover {
+      background-color: var(--color-surface);
+    }
+  }
+  /* Titles in lists read as headings first: no underline until hovered. */
+  .row-title a {
+    text-decoration-line: none;
+  }
+  .row-title a:hover {
+    text-decoration-line: underline;
   }
 
   /* ---- home page intro ----
@@ -308,7 +386,7 @@
   }
 
   /* ---- experience timeline ----
-     One hairline runs down the list with a small square node per entry. Below 40rem the period
+     One hairline runs down the list with a small round node per entry. Below 40rem the period
      sits above each entry and the line runs along the left edge; from 40rem the period gets its
      own column and the line sits in the gap between the columns. */
 
@@ -352,12 +430,13 @@
     left: calc(var(--tl-x) - 4px);
     width: 9px;
     height: 9px;
-    background-color: var(--color-ink);
+    border-radius: 9999px;
+    background-color: var(--color-accent);
   }
   /* Upcoming entries get a hollow node; the word "Upcoming" says the same in text. */
   .tl-node-open {
     background-color: var(--color-paper);
-    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
   }
 
   @media (min-width: 40rem) {
@@ -375,12 +454,13 @@
   .cm-grid {
     display: grid;
     grid-template-columns: repeat(16, minmax(0, 1fr));
-    gap: 2px;
+    gap: 3px;
   }
 
   .cm-cell {
     display: block;
     aspect-ratio: 1;
+    border-radius: 2px;
     background-color: var(--swatch);
   }
 
@@ -493,6 +573,8 @@
   font-size: 0.875em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  /* Long file names and paths wrap instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 
 .prose-site :where(pre) {

@@ -1,0 +1,19 @@
+---
+/* Technology chips: a wrapping list of small monospace tags. */
+interface Props {
+  items: string[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <ul role="list" class:list={['tags', className]}>
+      {items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  )
+}

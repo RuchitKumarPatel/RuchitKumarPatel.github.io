@@ -1,6 +1,7 @@
 ---
 import { areaLabel } from '../data/site';
 import { projectPeriod, projectUrl, type Project } from '../lib/projects';
+import Tags from './Tags.astro';
 
 interface Props {
   project: Project;
@@ -15,12 +16,12 @@ const Heading = `h${level}` as 'h2' | 'h3';
 ---
 
 <li
-  class="grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-4 border-t border-rule py-5 sm:grid-cols-[0.75rem_minmax(0,1fr)_auto] sm:gap-x-6"
+  class="row grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-4 py-5 sm:grid-cols-[0.625rem_minmax(0,1fr)_auto] sm:gap-x-6"
   data-area={area}
 >
-  <span class={`swatch area-${area} mt-[0.55rem]`} aria-hidden="true"></span>
+  <span class={`swatch area-${area} mt-[0.6rem]`} aria-hidden="true"></span>
   <div class="max-w-[68ch]">
-    <Heading class="text-xl font-[620] tracking-[-0.01em]">
+    <Heading class="row-title text-xl font-semibold tracking-[-0.01em]">
       <a href={projectUrl(project)}>{title}</a>
     </Heading>
     <p class="sr-only">Area: {areaLabel(area)}.</p>
@@ -33,10 +34,8 @@ const Heading = `h${level}` as 'h2' | 'h3';
       )
     }
     <p class="mt-1">{summary}</p>
-    <p class="mt-2 text-sm text-muted">
-      <span class="block tabular-nums sm:hidden">{period}</span>
-      {tags.length > 0 && <span class="block">{tags.join(', ')}</span>}
-    </p>
+    <p class="mt-2 font-mono text-[0.8125rem] text-muted tabular-nums sm:hidden">{period}</p>
+    <Tags items={tags} class="mt-3" />
   </div>
-  <p class="hidden pt-[0.3rem] text-sm whitespace-nowrap text-muted tabular-nums sm:block">{period}</p>
+  <p class="hidden pt-[0.4rem] font-mono text-[0.8125rem] whitespace-nowrap text-muted tabular-nums sm:block">{period}</p>
 </li>

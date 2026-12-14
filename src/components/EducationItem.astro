@@ -12,13 +12,13 @@ const { degree, institution, location, grade, thesisGrade, thesis, summary } = e
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
 
-<li id={entry.id} class="tl-item scroll-mt-8">
+<li id={entry.id} class="tl-item">
   <span class="tl-node" aria-hidden="true"></span>
 
-  <p class="text-sm text-muted tabular-nums sm:pt-[0.45rem]">{educationPeriod(entry)}</p>
+  <p class="font-mono text-[0.8125rem] text-muted tabular-nums sm:pt-[0.4rem]">{educationPeriod(entry)}</p>
 
   <div class="max-w-[64ch]">
-    <Heading class="text-xl font-[620] tracking-[-0.01em]">{degree}</Heading>
+    <Heading class="text-xl font-semibold tracking-[-0.01em]">{degree}</Heading>
     <p class="mt-1">
       {institution}{location && <span class="text-muted">, {location}</span>}
     </p>

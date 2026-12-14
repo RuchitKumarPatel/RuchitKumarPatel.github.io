@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { areaLabel } from '../../data/site';
 import { getProjects, projectPeriod, type Project } from '../../lib/projects';
+import Tags from '../../components/Tags.astro';
 import { experienceForProject, experienceUrl, getExperience } from '../../lib/experience';
 
 export const getStaticPaths = (async () => {
@@ -37,12 +38,12 @@ const hasLinks = Boolean(repo || demo || links.length > 0);
       <a href="/projects/" class="text-muted">All projects</a>
     </p>
 
-    <h1 class="mt-4 max-w-[22ch] text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%] sm:text-[3.25rem] sm:leading-[1]">
+    <h1 class="mt-4 max-w-[26ch] text-2xl leading-[1.1] font-semibold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto sm:text-3xl">
       {title}
     </h1>
     <p class="mt-5 max-w-[60ch] text-lg text-muted">{summary}</p>
 
-    <dl class="mt-8 grid max-w-[68ch] grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-rule pt-5 text-sm sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+    <dl class="mt-8 grid max-w-[68ch] grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-lg bg-surface p-5 text-sm sm:grid-cols-[5.5rem_minmax(0,1fr)]">
       <dt class="text-muted">Area</dt>
       <dd class="flex items-center gap-2">
         <span class={`swatch area-${area}`} aria-hidden="true"></span>
@@ -57,7 +58,7 @@ const hasLinks = Boolean(repo || demo || links.length > 0);
         )
       }
       <dt class="text-muted">When</dt>
-      <dd class="tabular-nums">{projectPeriod(project)}</dd>
+      <dd class="font-mono text-[0.8125rem] tabular-nums">{projectPeriod(project)}</dd>
       {
         award && (
           <>
@@ -70,7 +71,9 @@ const hasLinks = Boolean(repo || demo || links.length > 0);
         tags.length > 0 && (
           <>
             <dt class="text-muted">Stack</dt>
-            <dd>{tags.join(', ')}</dd>
+            <dd>
+              <Tags items={tags} />
+            </dd>
           </>
         )
       }

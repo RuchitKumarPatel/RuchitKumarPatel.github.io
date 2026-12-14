@@ -64,7 +64,7 @@ const person = {
   </section>
 
   <section aria-labelledby="selected-heading" class="mt-20 sm:mt-28">
-    <h2 id="selected-heading" class="text-2xl font-[700] tracking-[-0.02em]">Selected projects</h2>
+    <h2 id="selected-heading" class="text-2xl font-semibold tracking-[-0.02em]">Selected projects</h2>
 
     {
       selected.length > 0 ? (
@@ -92,21 +92,21 @@ const person = {
   {
     recent.length > 0 && (
       <section aria-labelledby="experience-heading" class="mt-20 sm:mt-28">
-        <h2 id="experience-heading" class="text-2xl font-[700] tracking-[-0.02em]">
+        <h2 id="experience-heading" class="text-2xl font-semibold tracking-[-0.02em]">
           Recent experience
         </h2>
         <ul class="mt-6 border-b border-rule">
           {recent.map((entry) => (
-            <li class="grid gap-x-6 border-t border-rule py-5 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <li class="row grid gap-x-6 py-5 sm:grid-cols-[minmax(0,1fr)_auto]">
               <div>
-                <h3 class="text-xl font-[620] tracking-[-0.01em]">
+                <h3 class="row-title text-xl font-semibold tracking-[-0.01em]">
                   <a href={experienceUrl(entry)}>{entry.data.role}</a>
                 </h3>
                 <p class="mt-1">{entry.data.org}</p>
               </div>
-              <p class="mt-2 text-sm text-muted tabular-nums sm:mt-0 sm:pt-[0.3rem] sm:text-right">
+              <p class="mt-2 font-mono text-[0.8125rem] text-muted tabular-nums sm:mt-0 sm:pt-[0.4rem] sm:text-right">
                 <span class="sm:whitespace-nowrap">{experiencePeriod(entry)}</span>
-                {entry.data.upcoming && <span class="font-semibold text-ink max-sm:ml-3 sm:block">Upcoming</span>}
+                {entry.data.upcoming && <span class="font-sans text-sm font-semibold text-ink max-sm:ml-3 sm:block">Upcoming</span>}
               </p>
             </li>
           ))}

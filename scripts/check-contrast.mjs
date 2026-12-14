@@ -53,6 +53,9 @@ const pairs = [
   ["muted", "paper", 4.5],
   ["muted", "surface", 4.5],
   ["accent", "paper", 4.5],
+  ["accent", "surface", 4.5],
+  ["edge", "paper", 3],
+  ["edge", "surface", 3],
   ["accent-ink", "accent", 4.5],
   ...areas.map((a) => [a, "paper", 3]),
 ];
