@@ -49,4 +49,21 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { projects, experience };
+const education = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/education' }),
+  schema: z.object({
+    // e.g. "M.Sc. Electrical Engineering and Information Technology"
+    degree: z.string(),
+    institution: z.string(),
+    location: z.string().optional(),
+    start: yearMonth,
+    end: yearMonth.optional(), // omit while still studying
+    grade: z.string().optional(), // final grade, as printed, e.g. "1.6" or "8.95/10 CPI"
+    thesisGrade: z.string().optional(),
+    thesis: z.string().optional(), // thesis title
+    summary: z.string().max(400).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, experience, education };

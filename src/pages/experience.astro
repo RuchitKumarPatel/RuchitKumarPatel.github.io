@@ -1,20 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
+import EducationItem from '../components/EducationItem.astro';
 import { site } from '../data/site';
 import { getProjects } from '../lib/projects';
 import { getExperience, splitExperience } from '../lib/experience';
+import { getEducation } from '../lib/education';
 
 const projects = await getProjects();
 const { main, volunteering } = splitExperience(await getExperience());
+const education = await getEducation();
 ---
 
 <Base
   title="Experience"
-  description={`Work, research and thesis experience of ${site.name}, ${site.role} in ${site.location}, newest first.`}
+  description={`Work, research and thesis experience and education of ${site.name}, ${site.role} in ${site.location}, newest first.`}
 >
   <h1 class="text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%]">Experience</h1>
-  <p class="mt-4 max-w-[60ch] text-muted">Work, research and thesis positions, newest first.</p>
+  <p class="mt-4 max-w-[60ch] text-muted">
+    Work, research and thesis positions, newest first.
+    {education.length > 0 && <>{' '}<a href="#education">Education</a> follows below.</>}
+  </p>
 
   {
     main.length > 0 ? (
@@ -27,6 +33,21 @@ const { main, volunteering } = splitExperience(await getExperience());
       <p class="mt-10 max-w-[60ch]">
         Nothing here yet. Add a Markdown file to <code>src/content/experience/</code> and it will be listed here.
       </p>
+    )
+  }
+
+  {
+    education.length > 0 && (
+      <section id="education" aria-labelledby="education-heading" class="mt-20 scroll-mt-8 border-t border-rule pt-10 sm:mt-24">
+        <h2 id="education-heading" class="text-2xl font-[700] tracking-[-0.02em]">
+          Education
+        </h2>
+        <ol class="mt-10">
+          {education.map((entry) => (
+            <EducationItem entry={entry} level={3} />
+          ))}
+        </ol>
+      </section>
     )
   }
 

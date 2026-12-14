@@ -1,0 +1,44 @@
+---
+import { educationPeriod, type Education } from '../lib/education';
+
+interface Props {
+  entry: Education;
+  /** Heading level for the degree, so the page outline stays correct. */
+  level?: 2 | 3;
+}
+
+const { entry, level = 3 } = Astro.props;
+const { degree, institution, location, grade, thesisGrade, thesis, summary } = entry.data;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<li id={`education-${entry.id}`} class="tl-item scroll-mt-8">
+  <span class="tl-node" aria-hidden="true"></span>
+
+  <p class="text-sm text-muted tabular-nums sm:pt-[0.45rem]">{educationPeriod(entry)}</p>
+
+  <div class="max-w-[64ch]">
+    <Heading class="text-xl font-[620] tracking-[-0.01em]">{degree}</Heading>
+    <p class="mt-1">
+      {institution}{location && <span class="text-muted">, {location}</span>}
+    </p>
+    {
+      (grade || thesisGrade) && (
+        <p class="text-sm text-muted">
+          {grade && <>Final grade {grade}</>}
+          {grade && thesisGrade && ' · '}
+          {thesisGrade && <>Thesis grade {thesisGrade}</>}
+        </p>
+      )
+    }
+    {
+      thesis && (
+        <p class="mt-3">
+          <span class="text-muted">Thesis: </span>
+          {thesis}
+        </p>
+      )
+    }
+    {summary && <p class="mt-3">{summary}</p>}
+  </div>
+</li>

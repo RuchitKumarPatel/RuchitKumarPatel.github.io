@@ -17,3 +17,6 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# private CV (holds contact details) — never commit
+/Ruchit_Kumar_Patel_CV*.pdf

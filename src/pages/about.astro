@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import { site } from '../data/site';
 import { publications, type Publication } from '../data/publications';
+import { getEducation } from '../lib/education';
+
+const hasEducation = (await getEducation()).length > 0;
 
 // The owner's name as it appears in author lists; shown in bold.
 const isOwner = (author: string) => /^R\.\s*(K\.\s*)?Patel$/.test(author.trim());
@@ -44,7 +47,18 @@ const kindLabel: Record<Publication['kind'], string> = {
         verified to models deployed at the edge. In February 2027 I join TRUSTEQ in Munich as an AI Engineer.
       </p>
       <p>
-        <a href="/projects/">Projects</a> and <a href="/experience/">experience</a> have the details.
+        {
+          hasEducation ? (
+            <>
+              <a href="/projects/">Projects</a>, <a href="/experience/">experience</a> and{' '}
+              <a href="/experience/#education">education</a> have the details.
+            </>
+          ) : (
+            <>
+              <a href="/projects/">Projects</a> and <a href="/experience/">experience</a> have the details.
+            </>
+          )
+        }
       </p>
     </div>
   </div>
