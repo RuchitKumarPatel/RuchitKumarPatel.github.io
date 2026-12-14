@@ -17,7 +17,7 @@
 - No third-party runtime requests, no analytics, no cookies. Fonts self-hosted via Fontsource.
 - Do not change content text (bios, project/experience Markdown, publications).
 - Email `patelruchit426@gmail.com`; LinkedIn `https://www.linkedin.com/in/ruchit-kumar-patel-257784227/`.
-- Commits: no `Co-Authored-By: Claude` trailer. Work on branch `dev-rkp`.
+- Commits: no `Co-Authored-By: Claude` trailer. Work on branch `professional-redesign`.
 - Every text/background pair: ≥ 4.5:1 (body ink ≥ 7:1), in light and dark.
 - Respect `prefers-reduced-motion`; keep visible `:focus-visible` rings; keep the skip link.
 
