@@ -2,25 +2,24 @@
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import { site } from '../data/site';
-import { publications, type Publication } from '../data/publications';
+import { publications } from '../data/publications';
 import { getEducation } from '../lib/education';
 
-const hasEducation = (await getEducation()).length > 0;
-
-// The owner's name as it appears in author lists; shown in bold.
-const isOwner = (author: string) => /^R\.\s*(K\.\s*)?Patel$/.test(author.trim());
-const authorList = (authors: string) => authors.split(',').map((name) => name.trim());
-
-const kindLabel: Record<Publication['kind'], string> = {
-  journal: 'Journal article',
-  review: 'Review article',
-  preprint: 'Preprint',
-};
+// Pages named in the closing sentence; education and publications only when they have entries.
+const detailPages = [
+  { href: '/projects/', label: 'projects' },
+  { href: '/experience/', label: 'experience' },
+  ...((await getEducation()).length > 0 ? [{ href: '/education/', label: 'education' }] : []),
+  ...(publications.length > 0 ? [{ href: '/publications/', label: 'publications' }] : []),
+];
+// Separator before item i: none, ", " ... and " and " before the last.
+const separator = (i: number) => (i === 0 ? '' : i === detailPages.length - 1 ? ' and ' : ', ');
+const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 ---
 
 <Base
   title="About"
-  description="About Ruchit Kumar Patel: AI engineer specialising in agentic LLM systems and computer vision; B.Tech from IITRAM, master’s at TUM; cloud experience on AWS and Azure."
+  description="About Ruchit Kumar Patel: AI engineer specialising in agentic LLM systems and computer vision; M.Sc. from TUM; cloud experience on AWS and Azure."
 >
   <h1 class="text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%]">About</h1>
 
@@ -29,73 +28,40 @@ const kindLabel: Record<Publication['kind'], string> = {
 
     <div class="max-w-[62ch] space-y-5 md:order-1">
       <p class="text-lg">
-        I am an AI engineer specialising in agentic LLM systems and computer vision for industrial applications.
+        I am an AI engineer specialising in agentic LLM systems and computer vision for industrial applications. I
+        hold an M.Sc. in Electrical Engineering and Information Technology from the Technical University of Munich
+        (TUM), with a specialisation in Automation and Robotics.
       </p>
       <p>
-        My path began in India with a B.Tech at the Institute of Infrastructure, Technology, Research and Management
-        (IITRAM) in Ahmedabad, where I started research in deep learning for EEG-based diagnosis and in multi-agent
-        control. I then moved to Germany for my master’s at the Technical University of Munich (TUM), and wrote my
-        thesis at MAN Truck &amp; Bus on a multi-agent system for preventive maintenance planning.
-      </p>
-      <p>
-        Along the way I have built AI solutions on the cloud: on AWS with Bedrock, SageMaker and Aurora PostgreSQL,
-        and on Microsoft Azure with Data Factory and Databricks.
+        My work centres on multi-agent LLM systems that reason over real data, such as maintenance records,
+        technical documents and databases. It also covers computer vision models that work reliably on the shop
+        floor. I build these solutions on the cloud: on AWS with Bedrock, SageMaker and Aurora PostgreSQL, and on
+        Microsoft Azure with Data Factory and Databricks.
       </p>
       <p>
         What drives me is the design of AI systems that are efficient, accurate and reliable: grounded in real data,
-        measured rigorously, and engineered to run within real constraints, from LLM agents whose answers can be
-        verified to models deployed at the edge. In February 2027 I join TRUSTEQ in Munich as an AI Engineer.
+        measured rigorously, and engineered to run within real constraints. That spans everything from LLM agents
+        whose answers can be verified to models deployed at the edge.
+      </p>
+      <p>
+        I am especially interested in multi-agent systems, vision-language models and autonomous agents, and in
+        turning them from promising prototypes into tools that people can trust in their daily work.
       </p>
       <p>
         {
-          hasEducation ? (
+          detailPages.map((page, i) => (
             <>
-              <a href="/projects/">Projects</a>, <a href="/experience/">experience</a> and{' '}
-              <a href="/education/">education</a> have the details.
+              {separator(i)}
+              <a href={page.href}>{i === 0 ? capitalise(page.label) : page.label}</a>
             </>
-          ) : (
-            <>
-              <a href="/projects/">Projects</a> and <a href="/experience/">experience</a> have the details.
-            </>
-          )
-        }
+          ))
+        }{' '}
+        have the details.
       </p>
     </div>
   </div>
 
-  {
-    publications.length > 0 && (
-      <section aria-labelledby="publications-heading" class="mt-20 max-w-[68ch]">
-        <h2 id="publications-heading" class="text-2xl font-[700] tracking-[-0.02em]">
-          Publications
-        </h2>
-        <ol class="mt-6 border-b border-rule">
-          {publications.map((pub) => (
-            <li class="border-t border-rule py-5">
-              <h3 class="text-lg font-[620] leading-snug tracking-[-0.005em]">
-                <a href={pub.url}>{pub.title}</a>
-              </h3>
-              <p class="mt-2 text-sm">
-                {authorList(pub.authors).map((author, i) => (
-                  <>
-                    {i > 0 && ', '}
-                    {isOwner(author) ? <strong class="font-semibold">{author}</strong> : author}
-                  </>
-                ))}
-              </p>
-              <p class="mt-1 text-sm">
-                <em>{pub.venue}</em>{' '}
-                <span class="text-muted">({kindLabel[pub.kind]}, {pub.date})</span>
-              </p>
-              <p class="mt-1 text-sm break-words text-muted">DOI {pub.doi}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )
-  }
-
-  <section aria-labelledby="links-heading" class="mt-16 max-w-[68ch]">
+  <section aria-labelledby="links-heading" class="mt-20 max-w-[68ch]">
     <h2 id="links-heading" class="text-2xl font-[700] tracking-[-0.02em]">Elsewhere</h2>
     <ul class="mt-4 border-b border-rule">
       {

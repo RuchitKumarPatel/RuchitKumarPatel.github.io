@@ -109,8 +109,9 @@ The body of an education file is not shown on the site.
 ## Publications
 
 Edit `src/data/publications.ts`. Each entry has a title, authors as printed, venue, kind
-(`journal`, `review` or `preprint`), a display date, the DOI and a URL. They are listed on the
-About page in the order of the file; "R. Patel" and "R. K. Patel" are set in bold in author lists.
+(`journal`, `review` or `preprint`), a display date, the DOI and a URL. They are listed on
+`/publications/` in the order of the file, so keep the newest first; "R. Patel" and "R. K. Patel"
+are set in bold in author lists.
 
 ## Portrait
 
