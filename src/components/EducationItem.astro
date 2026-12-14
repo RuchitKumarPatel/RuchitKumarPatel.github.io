@@ -7,12 +7,12 @@ interface Props {
   level?: 2 | 3;
 }
 
-const { entry, level = 3 } = Astro.props;
+const { entry, level = 2 } = Astro.props;
 const { degree, institution, location, grade, thesisGrade, thesis, summary } = entry.data;
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
 
-<li id={`education-${entry.id}`} class="tl-item scroll-mt-8">
+<li id={entry.id} class="tl-item scroll-mt-8">
   <span class="tl-node" aria-hidden="true"></span>
 
   <p class="text-sm text-muted tabular-nums sm:pt-[0.45rem]">{educationPeriod(entry)}</p>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import EducationItem from '../components/EducationItem.astro';
+import { site } from '../data/site';
+import { getEducation } from '../lib/education';
+
+const education = await getEducation();
+---
+
+<Base
+  title="Education"
+  description={`Education of ${site.name}, ${site.role} in ${site.location}: degrees, grades and theses, newest first.`}
+>
+  <h1 class="text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%]">Education</h1>
+  <p class="mt-4 max-w-[60ch] text-muted">Degrees and courses, newest first.</p>
+
+  {
+    education.length > 0 ? (
+      <ol class="mt-12">
+        {education.map((entry) => (
+          <EducationItem entry={entry} level={2} />
+        ))}
+      </ol>
+    ) : (
+      <p class="mt-10 max-w-[60ch]">
+        Nothing here yet. Add a Markdown file to <code>src/content/education/</code> and it will be listed here.
+      </p>
+    )
+  }
+</Base>

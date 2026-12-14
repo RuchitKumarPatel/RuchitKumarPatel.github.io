@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import { site } from '../data/site';
+import { getProjects } from '../lib/projects';
+import { getExperience, splitExperience } from '../lib/experience';
+
+const projects = await getProjects();
+const { volunteering } = splitExperience(await getExperience());
+---
+
+<Base
+  title="Volunteering"
+  description={`Volunteering and student activities of ${site.name}, ${site.role} in ${site.location}, newest first.`}
+>
+  <h1 class="text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%]">Volunteering</h1>
+  <p class="mt-4 max-w-[60ch] text-muted">Volunteering and student activities, newest first.</p>
+
+  {
+    volunteering.length > 0 ? (
+      <ol class="mt-12">
+        {volunteering.map((entry) => (
+          <ExperienceItem entry={entry} projects={projects} level={2} />
+        ))}
+      </ol>
+    ) : (
+      <p class="mt-10 max-w-[60ch]">
+        Nothing here yet. Add a Markdown file with <code>kind: volunteering</code> to{' '}
+        <code>src/content/experience/</code> and it will be listed here.
+      </p>
+    )
+  }
+</Base>

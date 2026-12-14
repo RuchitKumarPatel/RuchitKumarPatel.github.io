@@ -40,4 +40,5 @@ export function relatedProjects(entry: Experience, projects: Project[]): Project
 export const experienceForProject = (entries: Experience[], projectId: string) =>
   entries.filter((e) => e.data.projects.includes(projectId));
 
-export const experienceUrl = (e: Experience) => `/experience/#${e.id}`;
+export const experienceUrl = (e: Experience) =>
+  `${e.data.kind === 'volunteering' ? '/volunteering/' : '/experience/'}#${e.id}`;

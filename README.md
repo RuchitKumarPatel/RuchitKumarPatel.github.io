@@ -59,16 +59,17 @@ If no project is marked `featured`, the home page shows the newest four instead.
 
 ## Add experience
 
-Create a Markdown file in `src/content/experience/`. Entries are listed newest first on
-`/experience/`; the newest three that are not volunteering also appear on the home page.
-Each entry gets an anchor from its file name, e.g. `/experience/#man-masters-thesis`.
+Create a Markdown file in `src/content/experience/`. Entries are listed newest first: work,
+research and thesis entries on `/experience/`, volunteering entries on `/volunteering/`. The newest
+three that are not volunteering also appear on the home page. Each entry gets an anchor from its
+file name, e.g. `/experience/#man-masters-thesis` or `/volunteering/#nss-iitram`.
 
 ```md
 ---
 role: Master's thesis
 org: MAN Truck & Bus SE
 location: Munich      # optional
-kind: thesis          # work | research | thesis | volunteering (volunteering gets its own section)
+kind: thesis          # work | research | thesis | volunteering (volunteering gets its own page)
 start: "2026-04"
 end: "2026-09"        # leave out while it is still running ("– present")
 upcoming: false       # true for a role that has not started yet: shown as "From Feb 2027" and "Upcoming"
@@ -82,6 +83,28 @@ draft: false
 
 A project page links back to every experience entry that lists it under `projects`. The body of
 an experience file is not shown on the site; put everything in `summary`.
+
+## Add education
+
+Create a Markdown file in `src/content/education/`. Entries are listed newest first on
+`/education/`, each with an anchor from its file name, e.g. `/education/#tum-msc`.
+
+```md
+---
+degree: M.Sc. Electrical Engineering and Information Technology
+institution: Technical University of Munich (TUM)
+location: Munich, Germany   # optional
+start: "2024-10"
+end: "2026-09"        # leave out while still studying ("– present")
+grade: "1.6"          # optional, shown as "Final grade 1.6"
+thesisGrade: "1.0"    # optional, shown as "Thesis grade 1.0"
+thesis: Thesis title  # optional
+summary: Up to 400 characters.   # optional
+draft: false
+---
+```
+
+The body of an education file is not shown on the site.
 
 ## Publications
 
