@@ -1,8 +1,9 @@
 /* Fonts are self-hosted through Fontsource: no runtime requests to third parties.
-   Bricolage Grotesque is loaded with its width axis so headings can use font-stretch. */
-@import "@fontsource-variable/bricolage-grotesque/wdth.css";
-@import "@fontsource-variable/public-sans";
-@import "@fontsource-variable/public-sans/wght-italic.css";
+   IBM Plex Sans (variable weight axis) for text, IBM Plex Mono for code and small labels. */
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/ibm-plex-sans/wght-italic.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
@@ -10,22 +11,26 @@
 /* ------------------------------------------------------------------ tokens */
 
 @theme {
-  /* Light palette. Dark values are swapped in below. */
-  --color-paper: #e9edf0;
-  --color-ink: #16202c;
-  --color-muted: #566273;
-  --color-rule: #c9d1d8;
+  /* Light palette. Dark values are swapped in below. Both are checked by
+     `npm run check:contrast` (scripts/check-contrast.mjs). */
+  --color-paper: #fbfcfd;
+  --color-surface: #f1f4f8;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-rule: #e2e8f0;
+  --color-accent: #0b5cad;
+  --color-accent-ink: #ffffff;
 
-  /* Area colours, read like land-cover classes: water, vegetation, built-up, bare soil.
-     Checked against simulated protan/deutan/tritan vision: every pair stays apart
-     in hue or lightness, and the built-up plum is kept well away from terracotta. */
-  --color-language: #2e5aa8;
-  --color-vision: #5e9e5a;
-  --color-efficient: #9b3f6b;
-  --color-robotics: #d9a93a;
+  /* Area colours: muted, harmonised with the accent. They only tag projects and
+     fill the class map; the area name is always given in text as well. */
+  --color-language: #4a6fa5;
+  --color-vision: #5f8f75;
+  --color-efficient: #8d5b7c;
+  --color-robotics: #a68535;
 
-  --font-sans: "Public Sans Variable", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Public Sans Variable", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Type scale: major third (1.25) from a 17px base. */
   --text-sm: 0.875rem;
@@ -53,14 +58,17 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-paper: #141b24;
-      --color-ink: #e4e9ee;
-      --color-muted: #9aa6b4;
-      --color-rule: #2a3542;
-      --color-language: #6f93d8;
-      --color-vision: #7dba78;
-      --color-efficient: #c46a94;
-      --color-robotics: #e2bc5c;
+      --color-paper: #0b1120;
+      --color-surface: #111a2e;
+      --color-ink: #e2e8f0;
+      --color-muted: #94a3b8;
+      --color-rule: #1e293b;
+      --color-accent: #7cb4f5;
+      --color-accent-ink: #0b1120;
+      --color-language: #7f9fd0;
+      --color-vision: #78b394;
+      --color-efficient: #bf8aae;
+      --color-robotics: #d4b068;
     }
   }
 
@@ -99,17 +107,18 @@
   }
 
   a:hover {
+    color: var(--color-accent);
     text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-language);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-language) 30%, transparent);
+    background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
   }
 }
 
