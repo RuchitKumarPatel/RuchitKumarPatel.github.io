@@ -338,9 +338,20 @@
     height: 1px;
     background-color: var(--color-rule);
   }
+  /* Keyboard users get the same highlight as a hovering pointer. */
+  .row:focus-within {
+    background-color: var(--color-surface);
+  }
+  /* Chips sit on surface; inside a highlighted row they switch to paper so they keep their shape. */
+  .row:focus-within .tags > li {
+    background-color: var(--color-paper);
+  }
   @media (hover: hover) {
     .row:hover {
       background-color: var(--color-surface);
+    }
+    .row:hover .tags > li {
+      background-color: var(--color-paper);
     }
   }
   /* Titles in lists read as headings first: no underline until hovered. */

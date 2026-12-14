@@ -7,7 +7,7 @@ Project portfolio served at https://ruchitkumarpatel.github.io.
 - [Astro](https://astro.build) 7, static output
 - [Tailwind CSS](https://tailwindcss.com) 4 with the typography plugin, configured in `src/styles/global.css`
 - TypeScript
-- Self-hosted fonts from Fontsource: Bricolage Grotesque (headings) and Public Sans (body)
+- Self-hosted fonts from Fontsource: IBM Plex Sans (text and headings) and IBM Plex Mono (dates, tags)
 
 The only client-side JavaScript is the small area filter on the projects page. Images go
 through `astro:assets` (sharp).
@@ -123,14 +123,17 @@ metadata; it is used on the home and About pages and, as a 600px JPEG, as the li
 ## Change your name, intro, or links
 
 Edit `src/data/site.ts`. It holds the name, role and location, the intro, an optional status line
-under the intro (set it to `''` to hide it), the meta description, the links shown in the footer
-and on the About page, and the list of project areas with their labels. The home page also
+under the intro (set it to `''` to hide it), the meta description, the contact `email`, the links
+(LinkedIn, GitHub) shown as buttons on the home page, in the footer and on the About page, and the list of project areas with their labels. The home page also
 publishes the name, role and links as schema.org `Person` data.
 
 Each area colour is set in `src/styles/global.css` as `--color-<id>`, with a light and a dark
-value, plus an `.area-<id>` class. The colours read as land-cover classes on the home page map:
-`language` water blue, `vision` vegetation green, `efficient` built-up plum, `robotics` bare-soil
-ochre. If you add an area, add its colour and class there too.
+value, plus an `.area-<id>` class. They are muted on purpose and spread in lightness so the four
+areas stay apart for colour-blind visitors. If you add an area, add its colour and class there too.
+
+All colours are tokens at the top of `src/styles/global.css` (one accent, used for links, focus and
+the main button). After changing any of them, run `npm run check:contrast`: it checks every text and
+control colour against its background in light and dark mode and fails if one is too faint.
 
 ## Deploy
 
