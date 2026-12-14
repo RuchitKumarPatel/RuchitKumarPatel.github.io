@@ -1,0 +1,105 @@
+---
+/*
+ * The home page hero: a small "land-cover map" computed at build time.
+ * A smooth value-noise field is thresholded into the three project areas,
+ * the way a segmentation model assigns each pixel a class. Each area's share
+ * of the map follows its share of projects, and the legend states the counts.
+ * The grid itself is decorative (aria-hidden); the legend is the real content.
+ */
+import { areas, type AreaId } from '../data/site';
+import { countByArea, projectCountLabel, type Project } from '../lib/projects';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const counts = countByArea(projects);
+
+const COLS = 32;
+const ROWS = 10;
+const SEED = 1729;
+
+// Deterministic hash of a lattice point to [0, 1).
+function hash(x: number, y: number): number {
+  let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(SEED, 2246822519);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+
+const fade = (t: number) => t * t * (3 - 2 * t);
+
+// Bilinear value noise with smoothstep easing.
+function valueNoise(x: number, y: number): number {
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const tx = fade(x - x0);
+  const ty = fade(y - y0);
+  const top = hash(x0, y0) * (1 - tx) + hash(x0 + 1, y0) * tx;
+  const bottom = hash(x0, y0 + 1) * (1 - tx) + hash(x0 + 1, y0 + 1) * tx;
+  return top * (1 - ty) + bottom * ty;
+}
+
+// Two octaves: broad regions plus a little edge detail.
+const field = (c: number, r: number) =>
+  0.7 * valueNoise(c / 6.5, r / 4.5) + 0.3 * valueNoise(c / 2.6 + 11, r / 2.2 + 7);
+
+const values: number[] = [];
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) values.push(field(c, r));
+
+// Rank every pixel, then cut the ranking into class shares.
+// Low values read as water (language), middle as vegetation (vision), high as bare soil (data).
+const order = values.map((v, i) => [v, i] as const).sort((a, b) => a[0] - b[0]);
+const rank = new Array<number>(values.length);
+order.forEach(([, i], k) => (rank[i] = (k + 0.5) / values.length));
+
+// +1 smoothing keeps every class on the map, and gives equal thirds with zero projects.
+const weights = areas.map((a) => counts[a.id] + 1);
+const total = weights.reduce((s, w) => s + w, 0);
+const cuts: number[] = [];
+weights.reduce((acc, w) => {
+  const next = acc + w / total;
+  cuts.push(next);
+  return next;
+}, 0);
+const inner = cuts.slice(0, -1);
+
+const cells = values.map((_, i) => {
+  const q = rank[i];
+  const k = cuts.findIndex((cut) => q <= cut);
+  const area: AreaId = areas[k === -1 ? areas.length - 1 : k].id;
+  const edge = Math.min(...inner.map((cut) => Math.abs(q - cut)));
+  const confidence = edge < 0.025 ? 'cm-q2' : edge < 0.07 ? 'cm-q1' : '';
+  const col = i % COLS;
+  const row = Math.floor(i / COLS);
+  const width = col >= 24 ? 'cm-w32' : col >= 16 ? 'cm-w24' : '';
+  return { cls: ['cm-cell', `area-${area}`, confidence, width].filter(Boolean).join(' '), delay: col + row };
+});
+---
+
+<div class="grid gap-x-10 gap-y-6 min-[56rem]:grid-cols-[minmax(0,1fr)_13rem] min-[56rem]:items-end">
+  <div class="cm-grid" aria-hidden="true">
+    {cells.map((cell) => <span class={cell.cls} style={`--d:${cell.delay}`} />)}
+  </div>
+
+  <div>
+    <h2 id="map-legend" class="text-base font-[650]">Projects by area</h2>
+    <ul class="mt-3 grid gap-3 text-sm sm:grid-cols-3 sm:gap-6 min-[56rem]:grid-cols-1 min-[56rem]:gap-3" aria-labelledby="map-legend">
+      {
+        areas.map((area) => (
+          <li class="flex items-start gap-3">
+            <span class={`swatch area-${area.id} mt-[0.2rem]`} aria-hidden="true" />
+            <span>
+              <a href={`/projects/?area=${area.id}`} class="text-ink">
+                {area.label}
+              </a>
+              <span class="block text-muted">{projectCountLabel(counts[area.id])}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 max-w-[40ch] text-sm text-muted">Each colour's share of the map follows its number of projects.</p>
+  </div>
+</div>

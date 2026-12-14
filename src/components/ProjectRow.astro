@@ -1,0 +1,37 @@
+---
+import { areaLabel } from '../data/site';
+import { projectUrl, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  /** Heading level for the title, so the page outline stays correct. */
+  level?: 2 | 3;
+}
+
+const { project, level = 3 } = Astro.props;
+const { title, summary, area, tags, year } = project.data;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<li
+  class="grid grid-cols-[0.75rem_minmax(0,1fr)] gap-x-4 border-t border-rule py-5 sm:grid-cols-[0.75rem_minmax(0,1fr)_auto] sm:gap-x-6"
+  data-area={area}
+>
+  <span class={`swatch area-${area} mt-[0.55rem]`} aria-hidden="true"></span>
+  <div class="max-w-[68ch]">
+    <Heading class="text-xl font-[620] tracking-[-0.01em]">
+      <a href={projectUrl(project)}>{title}</a>
+    </Heading>
+    <p class="sr-only">Area: {areaLabel(area)}.</p>
+    <p class="mt-1">{summary}</p>
+    {
+      (tags.length > 0 || year) && (
+        <p class="mt-2 flex flex-wrap gap-x-4 text-sm text-muted">
+          {year && <span class="tabular-nums sm:hidden">{year}</span>}
+          {tags.length > 0 && <span>{tags.join(', ')}</span>}
+        </p>
+      )
+    }
+  </div>
+  {year && <p class="hidden pt-[0.3rem] text-sm text-muted tabular-nums sm:block">{year}</p>}
+</li>

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassMap from '../components/ClassMap.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { site } from '../data/site';
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+// If nothing is marked featured yet, show the newest few instead of an empty section.
+const selected = featured.length > 0 ? featured : projects.slice(0, 4);
+---
+
+<Base>
+  <section aria-labelledby="intro-name">
+    <h1
+      id="intro-name"
+      class="text-display font-[780] tracking-[-0.035em] [font-stretch:78%]"
+    >
+      {site.name}
+    </h1>
+    <p class="mt-6 max-w-[48ch] text-lg sm:mt-8">{site.intro}</p>
+
+    <div class="mt-12 sm:mt-16">
+      <ClassMap projects={projects} />
+    </div>
+  </section>
+
+  <section aria-labelledby="selected-heading" class="mt-20 sm:mt-28">
+    <h2 id="selected-heading" class="text-2xl font-[700] tracking-[-0.02em]">Selected projects</h2>
+
+    {
+      selected.length > 0 ? (
+        <>
+          <ul class="mt-6 border-b border-rule">
+            {selected.map((project) => (
+              <ProjectRow project={project} level={3} />
+            ))}
+          </ul>
+          <p class="mt-6">
+            <a href="/projects/" class="font-semibold">
+              All projects ({projects.length})
+            </a>
+          </p>
+        </>
+      ) : (
+        <p class="mt-6 max-w-[60ch] text-muted">
+          No projects yet. Add a Markdown file to <code class="text-ink">src/content/projects/</code> and it will
+          appear here.
+        </p>
+      )
+    }
+  </section>
+</Base>

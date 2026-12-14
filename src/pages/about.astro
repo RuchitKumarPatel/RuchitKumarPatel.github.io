@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { areas, site } from '../data/site';
+
+const labels = areas.map((a) => a.label.toLowerCase());
+const areaList = `${labels.slice(0, -1).join(', ')}, and ${labels.at(-1)}`;
+---
+
+<Base title="About" description={`About ${site.name}. ${site.intro}`}>
+  <h1 class="text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%]">About</h1>
+
+  <div class="mt-8 max-w-[68ch] space-y-5">
+    <p class="text-lg">{site.intro}</p>
+
+    <!-- TODO: write your bio -->
+    <p>
+      My projects fall into {areas.length} areas: {areaList}. Each one has its own page with a short write-up and a
+      link to the code.
+    </p>
+
+    <p>
+      <a href="/projects/">Browse all projects</a>
+    </p>
+  </div>
+
+  <section aria-labelledby="links-heading" class="mt-16 max-w-[68ch]">
+    <h2 id="links-heading" class="text-xl font-[680] tracking-[-0.01em]">Elsewhere</h2>
+    <ul class="mt-4 border-b border-rule">
+      {
+        site.links.map((link) => (
+          <li class="border-t border-rule py-3">
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

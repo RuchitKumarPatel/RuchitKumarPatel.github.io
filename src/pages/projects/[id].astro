@@ -1,0 +1,91 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { areaLabel } from '../../data/site';
+import { getProjects, type Project } from '../../lib/projects';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, area, tags, year, repo, demo } = project.data;
+const { Content } = await render(project);
+
+const isGitHub = (url: string) => {
+  try {
+    return new URL(url).hostname.endsWith('github.com');
+  } catch {
+    return false;
+  }
+};
+const repoLabel = repo && isGitHub(repo) ? 'View code on GitHub' : 'View code';
+---
+
+<Base title={title} description={summary}>
+  <article>
+    <p class="text-sm">
+      <a href="/projects/" class="text-muted">All projects</a>
+    </p>
+
+    <h1 class="mt-4 max-w-[22ch] text-3xl font-[760] tracking-[-0.03em] [font-stretch:82%] sm:text-[3.25rem] sm:leading-[1]">
+      {title}
+    </h1>
+    <p class="mt-5 max-w-[60ch] text-lg text-muted">{summary}</p>
+
+    <dl class="mt-8 grid max-w-[68ch] grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-rule pt-5 text-sm">
+      <dt class="text-muted">Area</dt>
+      <dd class="flex items-center gap-2">
+        <span class={`swatch area-${area}`} aria-hidden="true"></span>
+        <a href={`/projects/?area=${area}`}>{areaLabel(area)}</a>
+      </dd>
+      {
+        year && (
+          <>
+            <dt class="text-muted">Year</dt>
+            <dd class="tabular-nums">{year}</dd>
+          </>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <>
+            <dt class="text-muted">Tags</dt>
+            <dd>{tags.join(', ')}</dd>
+          </>
+        )
+      }
+    </dl>
+
+    {
+      (repo || demo) && (
+        <ul class="mt-8 flex flex-wrap gap-3">
+          {repo && (
+            <li>
+              <a href={repo} class="action action-primary">
+                {repoLabel}
+              </a>
+            </li>
+          )}
+          {demo && (
+            <li>
+              <a href={demo} class="action">
+                Open demo
+              </a>
+            </li>
+          )}
+        </ul>
+      )
+    }
+
+    <div class="prose prose-site mt-12 max-w-[68ch] border-t border-rule pt-10">
+      <Content />
+    </div>
+  </article>
+</Base>

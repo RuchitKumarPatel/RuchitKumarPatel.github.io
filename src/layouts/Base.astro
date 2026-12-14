@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// The 404 page is served at any missing address, so it gets no canonical URL and is not indexed.
+const isNotFound = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
+const year = new Date().getFullYear();
+
+const nav = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {isNotFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#e9edf0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141b24" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    {!isNotFound && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+    >
+      Skip to content
+    </a>
+
+    <div class="mx-auto flex min-h-screen max-w-[64rem] flex-col px-5 sm:px-8">
+      <header class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-6 pb-10 sm:pt-8 sm:pb-16">
+        <a
+          href="/"
+          class="nav-link font-display text-lg font-[650] tracking-[-0.01em] [font-stretch:88%]"
+          aria-current={path === '/' ? 'page' : undefined}
+        >
+          <span class="max-[26rem]:sr-only">{site.name}</span>
+          <span class="hidden max-[26rem]:inline" aria-hidden="true">{site.shortName}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="flex gap-6">
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} class="nav-link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main" class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-24 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-rule py-8 text-sm text-muted">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          {
+            site.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-ink">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          © {year} {site.name}. Built with <a href="https://astro.build">Astro</a>.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
