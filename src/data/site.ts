@@ -7,7 +7,7 @@ export const site = {
   intro:
     'I build LLM agents, computer-vision systems for industry, and energy-efficient AI, from research prototypes to demos on real hardware.',
   // Short status line shown under the intro. Set to '' to hide.
-  status: 'Joining TRUSTEQ GmbH in Munich as an AI Engineer in February 2027.',
+  status: '',
   description:
     'Ruchit Kumar Patel, AI engineer in Munich: LLM agents, computer vision for industry, and efficient AI. Projects, experience and publications.',
   email: 'patelruchit426@gmail.com',
