@@ -8,12 +8,18 @@
   - `/experience` still renders the other 6 entries;
   - home hero checked in a screenshot.
 
+- Follow-up (owner's request, since the repo is public):
+  - the entry file was moved out of the repo into a private folder on the owner's machine;
+  - two old progress-log lines were reworded so they no longer name the company.
+
 ## Decisions (and why)
-- Draft instead of delete: the entry comes back by flipping one flag once the role starts.
+- The entry was first set to draft so it could come back with one flag. It was then moved out entirely, because the
+  repo is public and a draft file can still be read on GitHub.
+- Older commits still contain the name. Rewriting history would need a force-push, so it was not done.
 
 ## Open / next steps
 - When the role starts:
-  - set `draft: false` and `upcoming: false` in the entry, and check the summary wording;
+  - copy the entry back into `src/content/experience/`, with `draft: false` and `upcoming: false`, and check the summary wording;
   - optionally add a new status line.
 
 ## Gotchas

@@ -10,7 +10,7 @@
 - README: publications are listed on `/publications/`.
 - About bio replaced with the owner's new four-paragraph text (M.Sc. EEIT at TUM, specialisation in Automation and
   Robotics; multi-agent LLM systems and shop-floor computer vision; AWS and Azure). Meta description now says
-  "M.Sc. from TUM". The B.Tech, MAN thesis and TRUSTEQ start sentences are gone from About by the owner's choice;
+  "M.Sc. from TUM". The B.Tech, MAN thesis and job-start sentences are gone from About by the owner's choice;
   those facts remain on the Education and Experience pages.
 - Verified (after both changes): build (26 pages), astro-check 0 errors/0 warnings, every internal href and #fragment in dist resolves,
   no glued words, rendered bio matches the owner's text word for word, screenshots at 320/390/700/1024/1280px
