@@ -40,13 +40,13 @@ export interface OrgLogo {
   src: ImageMetadata;
 }
 
-// The glob lives inside the function so importing `logoKeys` (from the content config) never loads images.
+const files = import.meta.glob<{ default: ImageMetadata }>('../../logos/*.{svg,png}', { eager: true });
+const byKey = new Map<string, ImageMetadata>();
+for (const [path, mod] of Object.entries(files)) {
+  byKey.set(path.split('/').pop()!.replace(/\.(svg|png)$/, ''), mod.default);
+}
+
 export function getLogos(keys: readonly LogoKey[]): OrgLogo[] {
-  const files = import.meta.glob<{ default: ImageMetadata }>('../../logos/*.{svg,png}', { eager: true });
-  const byKey = new Map<string, ImageMetadata>();
-  for (const [path, mod] of Object.entries(files)) {
-    byKey.set(path.split('/').pop()!.replace(/\.(svg|png)$/, ''), mod.default);
-  }
   return keys.map((key) => {
     const src = byKey.get(key);
     if (!src) throw new Error(`Logo file missing for key '${key}' in logos/`);

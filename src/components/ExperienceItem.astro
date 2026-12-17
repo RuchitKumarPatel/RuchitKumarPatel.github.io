@@ -30,9 +30,9 @@ const Heading = `h${level}` as 'h2' | 'h3';
     <Heading class="text-xl font-semibold tracking-[-0.01em]">{role}</Heading>
     {
       logos.length > 0 ? (
-        <div class="mt-1 flex items-center gap-3">
+        <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <OrgLogos keys={logos} />
-          <p>
+          <p class="min-w-0 flex-1 basis-40">
             {org}
             {location && <span class="text-muted">, {location}</span>}
           </p>

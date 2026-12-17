@@ -6,10 +6,12 @@ interface Props {
   keys: readonly LogoKey[];
   /** `md` = 2.5rem tall tile (lists), `sm` = 1.75rem tall (detail-page rows). */
   size?: 'sm' | 'md';
+  /** Use `eager` for logos above the fold. */
+  loading?: 'lazy' | 'eager';
   class?: string;
 }
 
-const { keys, size = 'md', class: className } = Astro.props;
+const { keys, size = 'md', loading = 'lazy', class: className } = Astro.props;
 const logos = getLogos(keys);
 const heightRem = size === 'sm' ? 1.75 : 2.5;
 // Tile width follows the logo's aspect ratio: never narrower than square, never wider than 2.5x the height.
@@ -29,13 +31,14 @@ const tileWidth = (ratio: number) => Math.min(Math.max(ratio, 1), 2.5) * heightR
               'block overflow-hidden rounded-md border border-rule bg-white p-1',
               size === 'sm' ? 'h-7' : 'h-10',
               // Tiles touch with a slight overlap; a bigger overlap would hide the previous logo's edge.
-              i > 0 && '-ml-1 ring-2 ring-paper',
+              i > 0 && '-ml-1 ring-1 ring-paper',
             ]}
             style={`width:${widthRem}rem`}
           >
             <Image
               src={logo.src}
               alt=""
+              loading={loading}
               aria-hidden="true"
               width={pixelWidth}
               class="h-full w-full object-contain"

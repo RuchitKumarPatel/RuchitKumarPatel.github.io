@@ -56,7 +56,7 @@ const hasLinks = Boolean(repo || demo || links.length > 0);
             <dt class="text-muted">Where</dt>
             {logos.length > 0 ? (
               <dd class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <OrgLogos keys={logos} size="sm" />
+                <OrgLogos keys={logos} size="sm" loading="eager" />
                 {org && <span>{org}</span>}
               </dd>
             ) : (

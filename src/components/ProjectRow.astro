@@ -28,12 +28,14 @@ const Heading = `h${level}` as 'h2' | 'h3';
     <p class="sr-only">Area: {areaLabel(area)}.</p>
     {
       logos.length > 0 ? (
-        <div class="mt-1 mb-1 flex items-center gap-3 text-sm">
+        <div class="mt-1 mb-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
           <OrgLogos keys={logos} />
-          <p class="flex flex-wrap gap-x-4">
-            {org && <span>{org}</span>}
-            {award && <span class="font-semibold">{award}</span>}
-          </p>
+          {(org || award) && (
+            <p class="flex min-w-0 flex-1 basis-40 flex-wrap gap-x-4">
+              {org && <span>{org}</span>}
+              {award && <span class="font-semibold">{award}</span>}
+            </p>
+          )}
         </div>
       ) : (
         (org || award) && (
