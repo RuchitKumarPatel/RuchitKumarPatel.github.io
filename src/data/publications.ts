@@ -1,3 +1,5 @@
+import type { LogoKey } from './logos';
+
 // Peer-reviewed papers, reviews and preprints, newest first.
 export type Publication = {
   title: string;
@@ -7,6 +9,7 @@ export type Publication = {
   date: string; // display, e.g. "May 2024"
   doi: string;
   url: string;
+  logos?: LogoKey[]; // venue or publisher logo, keys from src/data/logos.ts
 };
 
 export const publications: Publication[] = [
@@ -19,6 +22,7 @@ export const publications: Publication[] = [
     date: 'May 2024',
     doi: '10.36227/techrxiv.171504730.00990468/v1',
     url: 'https://www.techrxiv.org/doi/full/10.36227/techrxiv.171504730.00990468/v1',
+    logos: ['techrxiv'],
   },
   {
     title:
@@ -29,6 +33,7 @@ export const publications: Publication[] = [
     date: 'Feb 2024',
     doi: '10.1109/TLA.2024.10431420',
     url: 'https://ieeexplore.ieee.org/abstract/document/10431420',
+    logos: ['ieee'],
   },
   {
     title: 'Automated detection of schizophrenia using deep learning: a review for the last decade',
@@ -38,5 +43,6 @@ export const publications: Publication[] = [
     date: 'Mar 2023',
     doi: '10.1088/1361-6579/acb24d',
     url: 'https://iopscience.iop.org/article/10.1088/1361-6579/acb24d/meta',
+    logos: ['iop'],
   },
 ];

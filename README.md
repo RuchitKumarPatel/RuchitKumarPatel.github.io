@@ -129,7 +129,8 @@ university's logo, and a unit without its own logo uses its parent organization'
 Edit `src/data/publications.ts`. Each entry has a title, authors as printed, venue, kind
 (`journal`, `review` or `preprint`), a display date, the DOI and a URL. They are listed on
 `/publications/` in the order of the file, so keep the newest first; "R. Patel" and "R. K. Patel"
-are set in bold in author lists.
+are set in bold in author lists. An optional `logos` array (e.g. `logos: ['ieee']`) shows the
+journal's or publisher's logo before the venue (see Organization logos).
 
 ## Portrait
 
