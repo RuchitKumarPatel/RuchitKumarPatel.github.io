@@ -4,7 +4,7 @@ summary: "Segmenting building damage after natural disasters from optical and SA
 area: vision
 tags: ["PyTorch", "Prithvi", "LoRA", "U-Net", "U-Net++", "SwinV2", "DDP", "Optuna", "Jülich HPC"]
 org: "DLR & MDSI"
-logos: [dlr, tum]
+logos: [dlr]
 start: "2025-04"
 end: "2025-07"
 # repo: "https://github.com/BasselSharaf/earthquake-damage-assessment"  # private repo (404 for visitors); uncomment once it is public

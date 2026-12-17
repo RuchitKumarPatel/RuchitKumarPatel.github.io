@@ -4,7 +4,7 @@ summary: "An offline RAG assistant for wildfire and emergency response, running 
 area: language
 tags: ["Python", "LLaMA-2-7B (4-bit)", "llama.cpp", "LangChain", "FAISS", "Sentence Transformers", "Flask", "Leaflet", "Docker"]
 org: "TUM Applied Machine Intelligence Lab & Airbus"
-logos: [tum, airbus]
+logos: [airbus]
 start: "2025-05"
 end: "2025-07"
 repo: "https://github.com/RuchitKumarPatel/FireGPT-Group3-AMI"
