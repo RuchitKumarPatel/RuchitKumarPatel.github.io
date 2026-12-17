@@ -1,5 +1,6 @@
 ---
 import { educationPeriod, type Education } from '../lib/education';
+import OrgLogos from './OrgLogos.astro';
 
 interface Props {
   entry: Education;
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { entry, level = 2 } = Astro.props;
-const { degree, institution, location, grade, thesisGrade, thesis, summary } = entry.data;
+const { degree, institution, logos, location, grade, thesisGrade, thesis, summary } = entry.data;
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
 
@@ -19,12 +20,24 @@ const Heading = `h${level}` as 'h2' | 'h3';
 
   <div class="max-w-[64ch]">
     <Heading class="text-xl font-semibold tracking-[-0.01em]">{degree}</Heading>
-    <p class="mt-1">
-      {institution}{location && <span class="text-muted">, {location}</span>}
-    </p>
+    {
+      logos.length > 0 ? (
+        <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <OrgLogos keys={logos} />
+          <p class="min-w-0 flex-1 basis-40">
+            {institution}
+            {location && <span class="text-muted">, {location}</span>}
+          </p>
+        </div>
+      ) : (
+        <p class="mt-1">
+          {institution}{location && <span class="text-muted">, {location}</span>}
+        </p>
+      )
+    }
     {
       (grade || thesisGrade) && (
-        <p class="text-sm text-muted">
+        <p class:list={['text-sm text-muted', logos.length > 0 && 'mt-1']}>
           {grade && <>Final grade {grade}</>}
           {grade && thesisGrade && ' · '}
           {thesisGrade && <>Thesis grade {thesisGrade}</>}

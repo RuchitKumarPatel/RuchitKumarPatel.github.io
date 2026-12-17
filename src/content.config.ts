@@ -60,6 +60,8 @@ const education = defineCollection({
     // e.g. "M.Sc. Electrical Engineering and Information Technology"
     degree: z.string(),
     institution: z.string(),
+    // Organization logos shown next to the institution, keys from src/data/logos.ts.
+    logos: z.array(z.enum(logoKeys)).default([]),
     location: z.string().optional(),
     start: yearMonth,
     end: yearMonth.optional(), // omit while still studying

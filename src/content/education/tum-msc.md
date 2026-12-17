@@ -1,6 +1,7 @@
 ---
 degree: "M.Sc. Electrical Engineering and Information Technology"
 institution: "Technical University of Munich (TUM)"
+logos: [tum]
 location: "Munich, Germany"
 start: "2024-10"
 end: "2026-09"

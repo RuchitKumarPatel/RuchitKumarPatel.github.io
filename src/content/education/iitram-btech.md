@@ -1,6 +1,7 @@
 ---
 degree: "B.Tech. Electrical and Computer Engineering"
 institution: "Institute of Infrastructure, Technology, Research and Management (IITRAM)"
+logos: [iitram]
 location: "Ahmedabad, India"
 start: "2019-08"
 end: "2023-05"

@@ -95,6 +95,7 @@ Create a Markdown file in `src/content/education/`. Entries are listed newest fi
 ---
 degree: M.Sc. Electrical Engineering and Information Technology
 institution: Technical University of Munich (TUM)
+logos: [tum]          # optional, logo keys shown before the institution (see Organization logos)
 location: Munich, Germany   # optional
 start: "2024-10"
 end: "2026-09"        # leave out while still studying ("– present")
@@ -110,7 +111,7 @@ The body of an education file is not shown on the site.
 
 ## Organization logos
 
-Projects and experience entries can show their organization's logo as a small tile before the
+Projects, experience and education entries can show their organization's logo as a small tile before the
 org name. The logo files are in `logos/` at the root of the repo, and `logos/SOURCES.md` lists
 where each one came from. To add a logo:
 
