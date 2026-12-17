@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import ClassMap from '../components/ClassMap.astro';
 import Portrait from '../components/Portrait.astro';
+import OrgLogos from '../components/OrgLogos.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import portrait from '../assets/portrait.jpg';
 import { site } from '../data/site';
@@ -102,7 +103,14 @@ const person = {
                 <h3 class="row-title text-xl font-semibold tracking-[-0.01em]">
                   <a href={experienceUrl(entry)}>{entry.data.role}</a>
                 </h3>
-                <p class="mt-1">{entry.data.org}</p>
+                {entry.data.logos.length > 0 ? (
+                  <div class="mt-1 flex items-center gap-3">
+                    <OrgLogos keys={entry.data.logos} />
+                    <p>{entry.data.org}</p>
+                  </div>
+                ) : (
+                  <p class="mt-1">{entry.data.org}</p>
+                )}
               </div>
               <p class="mt-2 font-mono text-[0.8125rem] text-muted tabular-nums sm:mt-0 sm:pt-[0.4rem] sm:text-right">
                 <span class="sm:whitespace-nowrap">{experiencePeriod(entry)}</span>

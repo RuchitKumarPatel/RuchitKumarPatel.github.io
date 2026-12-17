@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { areaLabel } from '../../data/site';
 import { getProjects, projectPeriod, type Project } from '../../lib/projects';
+import OrgLogos from '../../components/OrgLogos.astro';
 import Tags from '../../components/Tags.astro';
 import { experienceForProject, experienceUrl, getExperience } from '../../lib/experience';
 
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, area, tags, org, award, repo, demo, links } = project.data;
+const { title, summary, area, tags, org, award, repo, demo, links, logos } = project.data;
 const { Content } = await render(project);
 const partOf = experienceForProject(await getExperience(), project.id);
 
@@ -50,10 +51,17 @@ const hasLinks = Boolean(repo || demo || links.length > 0);
         <a href={`/projects/?area=${area}`}>{areaLabel(area)}</a>
       </dd>
       {
-        org && (
+        (org || logos.length > 0) && (
           <>
             <dt class="text-muted">Where</dt>
-            <dd>{org}</dd>
+            {logos.length > 0 ? (
+              <dd class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <OrgLogos keys={logos} size="sm" />
+                {org && <span>{org}</span>}
+              </dd>
+            ) : (
+              <dd>{org}</dd>
+            )}
           </>
         )
       }

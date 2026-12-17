@@ -1,6 +1,7 @@
 ---
 import { areaLabel } from '../data/site';
 import { projectPeriod, projectUrl, type Project } from '../lib/projects';
+import OrgLogos from './OrgLogos.astro';
 import Tags from './Tags.astro';
 
 interface Props {
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const { project, level = 3 } = Astro.props;
-const { title, summary, area, tags, org, award } = project.data;
+const { title, summary, area, tags, org, award, logos } = project.data;
 const period = projectPeriod(project);
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
@@ -26,11 +27,21 @@ const Heading = `h${level}` as 'h2' | 'h3';
     </Heading>
     <p class="sr-only">Area: {areaLabel(area)}.</p>
     {
-      (org || award) && (
-        <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
-          {org && <span>{org}</span>}
-          {award && <span class="font-semibold">{award}</span>}
-        </p>
+      logos.length > 0 ? (
+        <div class="mt-1 mb-1 flex items-center gap-3 text-sm">
+          <OrgLogos keys={logos} />
+          <p class="flex flex-wrap gap-x-4">
+            {org && <span>{org}</span>}
+            {award && <span class="font-semibold">{award}</span>}
+          </p>
+        </div>
+      ) : (
+        (org || award) && (
+          <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
+            {org && <span>{org}</span>}
+            {award && <span class="font-semibold">{award}</span>}
+          </p>
+        )
       )
     }
     <p class="mt-1">{summary}</p>

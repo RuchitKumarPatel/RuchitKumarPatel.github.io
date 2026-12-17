@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { getLogos, type LogoKey } from '../data/logos';
+
+interface Props {
+  keys: readonly LogoKey[];
+  /** `md` = 2.5rem tall tile (lists), `sm` = 1.75rem tall (detail-page rows). */
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { keys, size = 'md', class: className } = Astro.props;
+const logos = getLogos(keys);
+const heightRem = size === 'sm' ? 1.75 : 2.5;
+// Tile width follows the logo's aspect ratio: never narrower than square, never wider than 2.5x the height.
+const tileWidth = (ratio: number) => Math.min(Math.max(ratio, 1), 2.5) * heightRem;
+---
+
+{
+  logos.length > 0 && (
+    <span class:list={['inline-flex shrink-0 items-center', className]} data-org-logos>
+      {logos.map((logo, i) => {
+        const widthRem = tileWidth(logo.src.width / logo.src.height);
+        // Request about 2x the tile's pixel size so raster logos stay crisp, never above the source size.
+        const pixelWidth = Math.min(logo.src.width, Math.round(widthRem * 16 * 2));
+        return (
+          <span
+            class:list={[
+              'block overflow-hidden rounded-md border border-rule bg-white p-1',
+              size === 'sm' ? 'h-7' : 'h-10',
+              // Tiles touch with a slight overlap; a bigger overlap would hide the previous logo's edge.
+              i > 0 && '-ml-1 ring-2 ring-paper',
+            ]}
+            style={`width:${widthRem}rem`}
+          >
+            <Image
+              src={logo.src}
+              alt=""
+              aria-hidden="true"
+              width={pixelWidth}
+              class="h-full w-full object-contain"
+            />
+          </span>
+        );
+      })}
+    </span>
+  )
+}
