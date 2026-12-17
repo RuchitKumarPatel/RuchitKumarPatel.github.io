@@ -50,6 +50,7 @@ const areas = ["language", "vision", "efficient", "robotics"];
 const pairs = [
   ["ink", "paper", 7],
   ["ink", "surface", 7],
+  ["heading", "paper", 7],
   ["muted", "paper", 4.5],
   ["muted", "surface", 4.5],
   ["accent", "paper", 4.5],

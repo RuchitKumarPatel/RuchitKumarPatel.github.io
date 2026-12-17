@@ -16,6 +16,8 @@
   --color-paper: #fbfcfd;
   --color-surface: #f1f4f8;
   --color-ink: #0f172a;
+  /* Page titles (Projects, Experience, ...): dark navy. */
+  --color-heading: #1b2d5b;
   --color-muted: #475569;
   --color-rule: #e2e8f0;
   /* Border of interactive controls (buttons, filter pills): at least 3:1 on paper and surface. */
@@ -49,7 +51,7 @@
   --text-2xl--line-height: 1.1;
   --text-3xl: 2.594rem;
   --text-3xl--line-height: 1.02;
-  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-display: clamp(2.75rem, 1.7rem + 4.2vw, 4.875rem);
   --text-display--line-height: 1.04;
 }
 
@@ -68,6 +70,7 @@
       --color-paper: #0b1120;
       --color-surface: #111a2e;
       --color-ink: #e2e8f0;
+      --color-heading: #b4c8ef;
       --color-muted: #94a3b8;
       --color-rule: #1e293b;
       --color-edge: #64748b;
