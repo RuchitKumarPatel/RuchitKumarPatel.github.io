@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import ContactLinks from '../components/ContactLinks.astro';
+import NeuralBackground from '../components/NeuralBackground.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -60,6 +61,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <slot name="head" />
   </head>
   <body>
+    <NeuralBackground />
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
