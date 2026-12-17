@@ -1,6 +1,7 @@
 ---
 role: "Master's thesis"
 org: "Digital Production Lab, MAN Truck & Bus SE"
+logos: [man]
 location: "Munich"
 kind: thesis
 start: "2026-04"

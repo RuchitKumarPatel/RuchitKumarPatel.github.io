@@ -4,6 +4,7 @@ summary: "Teaching a humanoid upper body with two Franka arms to fold a cardboar
 area: robotics
 tags: ["OpenVLA-OFT", "SpatialVLA", "DINOv3", "Diffusion Policy", "Diffusion-VLA"]
 org: "Siemens Challenge, KI Fabrik (Deutsches Museum)"
+logos: [siemens]
 start: "2025-09"
 featured: false
 draft: false

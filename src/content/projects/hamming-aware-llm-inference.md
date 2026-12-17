@@ -4,6 +4,7 @@ summary: "Cutting LLM inference energy by minimising bit flips between GEMM oper
 area: efficient
 tags: ["PyTorch", "Triton", "Qwen2.5"]
 org: "sebis Chair, TUM"
+logos: [tum]
 start: "2026-04"
 end: "2026-06"
 # repo: "https://github.com/RuchitKumarPatel/LLM_seminar_group_12/tree/hamming-distance-aware-training/method2"  # private repo (404 for visitors); uncomment once it is public

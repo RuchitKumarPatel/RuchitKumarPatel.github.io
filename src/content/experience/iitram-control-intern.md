@@ -1,6 +1,7 @@
 ---
 role: "Control Systems Intern"
 org: "Control Systems Lab, IITRAM"
+logos: [iitram]
 location: "Ahmedabad"
 kind: research
 start: "2022-05"

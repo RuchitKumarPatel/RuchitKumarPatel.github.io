@@ -4,6 +4,7 @@ summary: "Testing e-prop and its deep extension as a biologically plausible alte
 area: efficient
 tags: ["PyTorch", "RNNs"]
 org: "TUM NeuroAI & ML for Neuroscience"
+logos: [tum]
 start: "2026-04"
 end: "2026-06"
 repo: "https://github.com/simonpeter02/e-prop-in-deep-networks"

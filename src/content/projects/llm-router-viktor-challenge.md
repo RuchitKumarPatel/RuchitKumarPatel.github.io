@@ -5,6 +5,7 @@ area: language
 tags: ["Python", "NumPy", "Matplotlib", "pytest"]
 repo: "https://github.com/RuchitKumarPatel/EHL_munich_challenge2_pilotly"
 org: "TUM.ai hackathon, Viktor Challenge"
+logos: [tum-ai]
 start: "2026-08"
 featured: false
 draft: false

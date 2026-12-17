@@ -4,6 +4,7 @@ summary: "A CAM-based hyperdimensional computing system in 7 nm FinFET that reco
 area: efficient
 tags: ["HDC", "7 nm FinFET", "SPICE/HSPICE"]
 org: "BAIC Lab, Chair of AI Processor Design, TUM"
+logos: [tum]
 start: "2025-10"
 end: "2026-02"
 featured: false

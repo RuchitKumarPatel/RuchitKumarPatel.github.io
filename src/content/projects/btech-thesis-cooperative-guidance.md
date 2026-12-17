@@ -4,6 +4,7 @@ summary: "Cooperative guidance for multi-agent systems using sliding mode contro
 area: robotics
 tags: ["MATLAB", "Simulink", "Super-twisting SMC"]
 org: "IITRAM, Ahmedabad"
+logos: [iitram]
 start: "2023-05"
 links:
   - label: "TechRxiv preprint"

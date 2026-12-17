@@ -4,6 +4,7 @@ summary: "Automating the morphological analysis of LiNiO2 battery-material parti
 area: vision
 tags: ["Python", "PyTorch", "DINOv2", "UNet", "DeepLabV3+", "SAM", "MIPAR", "OpenCV", "scikit-image", "Albumentations", "Cellpose"]
 org: "Chair of Technical Electrochemistry, TUM"
+logos: [tum]
 start: "2025-03"
 end: "2025-08"
 repo: "https://github.com/RuchitKumarPatel/Semantic-segmentation-using-U-Net-"

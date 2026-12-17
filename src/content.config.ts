@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { areaIds } from './data/site';
+import { logoKeys } from './data/logos';
 
 // "YYYY-MM" (e.g. "2025-04") or just "YYYY" when the month is unknown. Used for sorting and display.
 const yearMonth = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Use YYYY-MM or YYYY');
@@ -17,6 +18,8 @@ const projects = defineCollection({
     tags: z.array(z.string()).default([]),
     // Where it was done, e.g. "TUM AMI Lab & Airbus" or "Independent".
     org: z.string().optional(),
+    // Organization logos shown next to the org, keys from src/data/logos.ts.
+    logos: z.array(z.enum(logoKeys)).default([]),
     start: yearMonth,
     end: yearMonth.optional(), // omit for a single-month project or one still running (see ongoing)
     ongoing: z.boolean().default(false),
@@ -35,6 +38,8 @@ const experience = defineCollection({
   schema: z.object({
     role: z.string(),
     org: z.string(),
+    // Organization logos shown next to the org, keys from src/data/logos.ts.
+    logos: z.array(z.enum(logoKeys)).default([]),
     location: z.string().optional(),
     kind: z.enum(['work', 'research', 'thesis', 'volunteering']),
     start: yearMonth,

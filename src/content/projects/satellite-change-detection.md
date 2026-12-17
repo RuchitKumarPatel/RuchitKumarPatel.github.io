@@ -5,6 +5,7 @@ area: vision
 tags: ["MATLAB", "Computer Vision Toolbox", "Image Processing Toolbox", "Statistics and Machine Learning Toolbox"]
 repo: "https://github.com/RuchitKumarPatel/Satellite_image_change_detection"
 org: "TUM Computer Vision Challenge"
+logos: [tum]
 start: "2025-06"
 end: "2025-09"
 featured: false

@@ -4,6 +4,7 @@ summary: "Anomaly detection on unlabelled data from about 70 CNC machines, with 
 area: vision
 tags: ["Azure Data Factory", "Azure Databricks", "PySpark", "Azure Blob Storage", "pandas", "scikit-learn", "Isolation Forest"]
 org: "GEA Group & TUM KI Lab"
+logos: [gea, tum]
 start: "2024-10"
 end: "2025-02"
 repo: "https://github.com/Wei01sh/Gea-ML-project/tree/main"

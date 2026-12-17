@@ -1,6 +1,7 @@
 ---
 role: "Computer Vision Intern"
 org: "Digital Production Lab, MAN Truck & Bus SE"
+logos: [man]
 location: "Munich"
 kind: work
 start: "2025-10"

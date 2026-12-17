@@ -1,6 +1,7 @@
 ---
 role: "Student Research Assistant (HiWi), Computer Vision"
 org: "Chair of Technical Electrochemistry (TEC), TUM"
+logos: [tum]
 location: "Garching"
 kind: research
 start: "2025-03"

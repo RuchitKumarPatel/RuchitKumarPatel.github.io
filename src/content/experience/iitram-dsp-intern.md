@@ -1,6 +1,7 @@
 ---
 role: "Deep Learning Intern"
 org: "Digital Signal Processing Lab, IITRAM"
+logos: [iitram]
 location: "Ahmedabad"
 kind: research
 start: "2021-09"

@@ -1,6 +1,7 @@
 ---
 role: "Computer Vision Engineer"
 org: "Falcon Vision (student initiative), TUM"
+logos: [falcon-vision]
 location: "Garching"
 kind: work
 start: "2024-10"

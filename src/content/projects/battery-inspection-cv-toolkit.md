@@ -4,6 +4,7 @@ summary: "A self-hosted toolkit for annotation, training and inference, built fo
 area: vision
 tags: ["RF-DETR", "DINOv2", "Grounding DINO", "SAM2", "Qwen2.5-VL", "AWS SageMaker", "Basler cameras", "Streamlit"]
 org: "Digital Production Lab, MAN Truck & Bus SE"
+logos: [man]
 start: "2025-10"
 end: "2026-03"
 featured: true

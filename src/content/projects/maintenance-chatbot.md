@@ -4,6 +4,7 @@ summary: "An LLM multi-agent system for troubleshooting and preventive-maintenan
 area: language
 tags: ["LangGraph", "AWS Bedrock", "Aurora PostgreSQL", "VisionRAG (ColQwen2)", "Text-to-SQL", "Prompt caching"]
 org: "Digital Production Lab, MAN Truck & Bus SE"
+logos: [man]
 start: "2026-04"
 end: "2026-09"
 featured: true

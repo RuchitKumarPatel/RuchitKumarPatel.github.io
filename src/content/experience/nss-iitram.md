@@ -1,6 +1,7 @@
 ---
 role: "Volunteer, National Service Scheme (NSS)"
 org: "IITRAM"
+logos: [iitram]
 location: "Ahmedabad"
 kind: volunteering
 start: "2019"

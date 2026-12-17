@@ -4,6 +4,7 @@ summary: "Real-time person detection on a drone's live camera feed, with a YOLO 
 area: vision
 tags: ["YOLO ensemble", "NVIDIA Jetson Orin"]
 org: "Falcon Vision (student initiative), TUM"
+logos: [falcon-vision]
 start: "2024-10"
 end: "2025-02"
 featured: false
