@@ -35,6 +35,7 @@ summary: One or two sentences, up to 200 characters, shown in project lists.
 area: vision          # language | vision | efficient | robotics (see src/data/site.ts)
 tags: [PyTorch, U-Net, Sentinel-2]   # shown as "Stack"
 org: TUM AMI Lab      # optional, where it was done
+logos: [tum]          # optional, logo keys shown before the org name (see Organization logos)
 start: "2025-04"      # "YYYY-MM", or "YYYY" if the month is unknown; used for sorting (newest first)
 end: "2025-07"        # optional; leave out for a single month or a project that is still running
 ongoing: false        # optional, true shows "Apr 2025 – present"
@@ -68,6 +69,7 @@ file name, e.g. `/experience/#man-masters-thesis` or `/volunteering/#nss-iitram`
 ---
 role: Master's thesis
 org: MAN Truck & Bus SE
+logos: [man]          # optional, logo keys shown before the org name (see Organization logos)
 location: Munich      # optional
 kind: thesis          # work | research | thesis | volunteering (volunteering gets its own page)
 start: "2026-04"
@@ -105,6 +107,21 @@ draft: false
 ```
 
 The body of an education file is not shown on the site.
+
+## Organization logos
+
+Projects and experience entries can show their organization's logo as a small tile before the
+org name. The logo files are in `logos/` at the root of the repo, and `logos/SOURCES.md` lists
+where each one came from. To add a logo:
+
+1. Drop the file in `logos/` as `<key>.svg` or `<key>.png`, and add its source URL to `logos/SOURCES.md`.
+2. In `src/data/logos.ts`, add the key and display name to `logoNames`, and the key to `logoKeys`.
+3. In the entry's frontmatter, list the key in a `logos:` array after `org:`, e.g. `logos: [tum, airbus]`.
+
+Prefer an SVG. A PNG should be at least about 200px wide. A wide wordmark is fine: its tile
+widens, up to 2.5 times the height of the tile. A misspelled key stops the build with a clear
+error, and so does a key whose file is missing from `logos/`. A lab inside a university uses the
+university's logo, and a unit without its own logo uses its parent organization's.
 
 ## Publications
 
