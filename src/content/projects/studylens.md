@@ -4,7 +4,7 @@ summary: "A study assistant in which an orchestrator and specialised sub-agents 
 area: language
 tags: ["LangChain", "Deep agents"]
 org: "LangChain x Data Reply Hackathon, Munich"
-logos: [langchain, data-reply]
+logos: [langchain]
 start: "2026-10"
 award: "3rd place"
 featured: false
